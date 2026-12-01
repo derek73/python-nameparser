@@ -1,8 +1,8 @@
 Release Log
 ===========
-* 3.3.0 - Unreleased
+* 3.2.1 - Unreleased
 
-    nameparser 3.3 is under development.
+    nameparser 3.2.1 is under development.
 
 * 3.2.0 - November 22, 2026
 
