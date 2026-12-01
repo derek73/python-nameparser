@@ -1,5 +1,9 @@
 Release Log
 ===========
+* 3.3.0 - Unreleased
+
+    nameparser 3.3 is under development.
+
 * 3.2.1 - December 1, 2026
 
     **nameparser 3.2.1** fixes surnames that read as a credential. Iso and 28 other words, such as Aas, Pla and Od, were listed only as credentials, and a name ending in one lost its family name.
