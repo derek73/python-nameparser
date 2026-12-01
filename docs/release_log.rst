@@ -4,6 +4,8 @@ Release Log
 
     nameparser 3.2.1 is under development.
 
+    - **Fix the Japanese surname Iso ending a name, which read as the credential ISO.** ``parse("Kenji Iso")`` gives given ``Kenji``, family ``Iso``, as 1.4.0 did, where 2.0.0 through 3.2.0 gave suffix ``Iso`` and no family name, and ``Kenji ISO`` reads the same way. ISO, the Imperial Service Order, is no longer listed as a credential: it still reads as one in capitals after a full name and a comma (``John Smith, ISO``), but elsewhere it reads as a name word or a title (``John Smith ISO`` gives family ``ISO``, ``John Smith, ISO.`` title ``ISO.``), and a caller who reads the honour adds it back with ``Lexicon.add("iso", kind="credential")``. :issue:`1540`
+
 * 3.2.0 - November 22, 2026
 
     **nameparser 3.2** adds four locale packs: ``locales.MS`` for Malay names, ``locales.MY`` for Burmese names, ``locales.NL`` for Dutch names and ``locales.PT_PT`` for names from Portugal. A second name written after ``@`` or ``urf`` is read as the nickname (``Rahim @ Jaki bin Osman``), ``a/l``, ``a/p`` and ``anak`` as patronymic particles, a job or degree written after a name and a comma as the title, and an Arabic title written short as the title. ``locales.HR``, ``locales.SL`` and ``locales.PT_BR`` now read two family names, and ``Parser.suggest()`` can suggest ``two_family_names`` for a list. A parse makes about a third fewer Python function calls than in 3.1, with no reading moved, and ``Lexicon.remove`` warns where an edit can take nothing. :doc:`migrate` lists the names whose reading moved, and which pickles load where.

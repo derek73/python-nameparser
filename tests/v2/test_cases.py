@@ -542,10 +542,11 @@ def test_the_field_sweep_sees_the_claims_it_checks() -> None:
     # before another gated word and in a third comma part, and a
     # family-first row under its declared policy); 2419 -> 2425 the same
     # day, its second review's 'Imam Dr. Musa Bello' and 'Sheriff Deputy
-    # John Smith' under three orders.
-    assert claims == 2425, (
-        f"the field sweep checks {claims} claims, recorded as 2425 on "
-        f"2026-11-21")
+    # John Smith' under three orders; 2425 -> 2428 on 2026-11-30, #1540's
+    # 'John Smith, ISO' reporting suffix-or-name under three orders.
+    assert claims == 2428, (
+        f"the field sweep checks {claims} claims, recorded as 2428 on "
+        f"2026-11-30")
 
 
 #: The kinds that report a fork between two readings of a word, so carry
@@ -1048,8 +1049,10 @@ def test_the_alternative_sweep_sees_the_fields_it_checks() -> None:
     # 'Smith, M.B. ChB' being a stand-in reread; 647 -> 669 the same
     # day, its test review's rows; 669 -> 672 the same day, #1483's
     # `ra` rows reporting suffix-or-name; 672 -> 675 the same day, its
-    # review's rows; 675 -> 684 the same day, #1178's review's `ab` rows
-    assert (checked, skipped) == (684, 512), (checked, skipped)
+    # review's rows; 675 -> 684 the same day, #1178's review's `ab` rows;
+    # 512 -> 515 on 2026-11-30, #1540's 'John Smith, ISO' under each order,
+    # a comma credential's report, whose stand-in the comma reads too
+    assert (checked, skipped) == (684, 515), (checked, skipped)
 
 
 def test_every_case_name_is_unique() -> None:
