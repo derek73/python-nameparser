@@ -4684,7 +4684,8 @@ credential = {}
 
 [[word]]
 text = "iso"
-credential = {}
+family = { wikidata = 14, as_of = 2026-11-30, note = "a Japanese surname (磯) written last in English bylines: Wikidata is a lower bound (Japan 7); PatentsView's family box 63 inventors, 58 in Japan, and ORCID's 37 records, 14 in Japan; under 100 bearers in the US Census 2010, which is why the 2026-10-21 screen dropped it" }
+credential = { note = "the Imperial Service Order, a British honour, from the UK post-nominals list of issue #7 (2015); no GOV.UK display name, no ClinicalTrials.gov official and no NPPES provider writes it (data 2026-10-31, 2026-11-18, August 2026 file). Marked on C-i: a trailing Iso keeps its surname while the honour after a comma stays the credential", issue = 1540 }
 
 [[word]]
 text = "issp-csp"

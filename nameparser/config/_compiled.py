@@ -2982,6 +2982,7 @@ SUFFIX_ACRONYMS_AMBIGUOUS: frozenset[str] = frozenset({
     'fiet',
     'freng',
     'ing',
+    'iso',
     'jd',
     'lac',
     'lat',

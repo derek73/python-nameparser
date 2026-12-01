@@ -542,10 +542,11 @@ def test_the_field_sweep_sees_the_claims_it_checks() -> None:
     # before another gated word and in a third comma part, and a
     # family-first row under its declared policy); 2419 -> 2425 the same
     # day, its second review's 'Imam Dr. Musa Bello' and 'Sheriff Deputy
-    # John Smith' under three orders.
-    assert claims == 2425, (
-        f"the field sweep checks {claims} claims, recorded as 2425 on "
-        f"2026-11-21")
+    # John Smith' under three orders; 2425 -> 2428 on 2026-11-30, #1540's
+    # 'Kenji Iso' reporting suffix-or-name under three orders.
+    assert claims == 2428, (
+        f"the field sweep checks {claims} claims, recorded as 2428 on "
+        f"2026-11-30")
 
 
 #: The kinds that report a fork between two readings of a word, so carry

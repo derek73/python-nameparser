@@ -2510,6 +2510,23 @@ CASES: tuple[Case, ...] = (
                "credential reading (rules/S6), so the reading is pinned in "
                "both directions; since #785 it reports nothing, the "
                "capitals settling the word"),
+    Case("japanese_surname_iso_is_a_surname", "Kenji Iso",
+         {"given": "Kenji", "family": "Iso"},
+         ambiguities=("suffix-or-name",),
+         classification="fix(#1540)",
+         notes="磯, a Japanese surname written last in an English byline: "
+               "'Iso' has no word to spare for the credential, so it is the "
+               "family name and the fork is reported. 2.0.0 through 3.2.0 "
+               "read suffix 'Iso' with no family name; 1.4.0 read family "
+               "'Iso', as this does"),
+    Case("imperial_service_order_after_a_comma_is_a_credential",
+         "John Smith, ISO",
+         {"given": "John", "family": "Smith", "suffix": "ISO"},
+         notes="the honour iso's credential reading is for, the Imperial "
+               "Service Order, written after a full name and a comma, which "
+               "the surname reading leaves the credential; written in "
+               "capitals with no comma (John Smith ISO) it stays the "
+               "credential too, by rules/S6"),
     # -- #797: credentials the comma path read as the given name because
     # no list held them (NPPES and ClinicalTrials.gov counts, in the
     # entries' notes). Listed, they end the name; a bare ambiguous one
