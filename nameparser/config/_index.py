@@ -1716,7 +1716,7 @@ READINGS: tuple[tuple[str, tuple[tuple[str, str, tuple[tuple[str, object], ...]]
     ('iris', (('pt-BR', 'familiar', (('short_for', ('irismar',)),)),)),
     ('isa', (('es', 'familiar', (('short_for', ('isabel',)),)), ('mul', 'familiar', (('short_for', ('isabella',)),)))),
     ('isabel', (('pt-BR', 'familiar', (('short_for', ('belinha',)),)),)),
-    ('iso', (('en', 'credential', ()), ('en', 'family', ()))),
+    ('iso', (('en', 'family', ()),)),
     ('issp-csp', (('en', 'credential', ()),)),
     ('issp-sa', (('en', 'credential', ()),)),
     ('ita', (('pt-BR', 'familiar', (('short_for', ('itamar',)),)),)),

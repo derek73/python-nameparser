@@ -4,7 +4,7 @@ Release Log
 
     nameparser 3.2.1 is under development.
 
-    - **Fix the Japanese surname Iso ending a name, which read as the credential ISO.** ``parse("Kenji Iso")`` gives given ``Kenji``, family ``Iso``, as 1.4.0 did, where 2.0.0 through 3.2.0 gave suffix ``Iso`` and no family name; the Imperial Service Order after a comma or in capitals is still the credential (``John Smith, ISO``). :issue:`1540`
+    - **Fix the Japanese surname Iso ending a name, which read as the credential ISO.** ``parse("Kenji Iso")`` gives given ``Kenji``, family ``Iso``, as 1.4.0 did, where 2.0.0 through 3.2.0 gave suffix ``Iso`` and no family name, and ``Kenji ISO`` reads the same way. ISO, the Imperial Service Order, is no longer listed as a credential: it still reads as one after a full name and a comma (``John Smith, ISO``), but written without the comma it is the family name (``John Smith ISO``), and a caller who reads the honour adds it back with ``Lexicon.add("iso", kind="credential")``. :issue:`1540`
 
 * 3.2.0 - November 22, 2026
 

@@ -4684,8 +4684,10 @@ credential = {}
 
 [[word]]
 text = "iso"
-family = { wikidata = 14, as_of = 2026-11-30, note = "a Japanese surname (磯) written last in English bylines: Wikidata is a lower bound (Japan 7); PatentsView's family box 63 inventors, 58 in Japan, and ORCID's 37 records, 14 in Japan; under 100 bearers in the US Census 2010, which is why the 2026-10-21 screen dropped it" }
-credential = { note = "the Imperial Service Order, a British honour, from the UK post-nominals list of issue #7 (2015); no GOV.UK display name, no ClinicalTrials.gov official and no NPPES provider writes it (data 2026-10-31, 2026-11-18, August 2026 file). Marked on C-i: a trailing Iso keeps its surname while the honour after a comma stays the credential", issue = 1540 }
+family = { wikidata = 14, as_of = 2026-11-30, note = "a Japanese surname (磯) written last in English bylines: Wikidata is a lower bound (Japan 7); PatentsView's family box 63 inventors, 58 in Japan, and ORCID's 37 records, 14 in Japan; under 100 bearers in the US Census 2010, which with Wikidata's count under 20 is why the 2026-10-21 screen dropped it" }
+[word.excluded.credential]
+reason = "ISO is the Imperial Service Order, a British honour, imported in 2015 from the UK post-nominals list posted on issue #7, and Iso is a Japanese surname (PatentsView 63 and ORCID 37 family boxes, most in Japan, data 2025) borne at the end of the name: no GOV.UK display name, ClinicalTrials.gov official or contact, or NPPES provider writes the honour (data 2026-10-31, 2026-11-18, August 2026 file), so the trailing name reading dominates (decisions/suffix-acronym-collisions). Marked ambiguous, it still took the surname written in capitals in a name of mixed case (Kenji ISO read suffix 'ISO', no family); a caller who reads the honour adds it back with Lexicon.add('iso', kind='credential')"
+issue = 1540
 
 [[word]]
 text = "issp-csp"
