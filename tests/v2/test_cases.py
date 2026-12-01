@@ -546,9 +546,11 @@ def test_the_field_sweep_sees_the_claims_it_checks() -> None:
     # 'John Smith, ISO' reporting suffix-or-name under three orders;
     # 2428 -> 2440 the same day, #1543's 'Kåre Aas', 'Hikmat Bahadur Od',
     # 'SMITH, OD' and 'Rewati Od (Mahar)' reporting suffix-or-name under
-    # three orders.
-    assert claims == 2440, (
-        f"the field sweep checks {claims} claims, recorded as 2440 on "
+    # three orders; 2440 -> 2449 the same day, #1543's 'Lakshmi Srinivas
+    # Ch', 'Rosa María González Ch.' and 'Yadav, Ch. Sukhram Singh' the
+    # same way.
+    assert claims == 2449, (
+        f"the field sweep checks {claims} claims, recorded as 2449 on "
         f"2026-11-30")
 
 

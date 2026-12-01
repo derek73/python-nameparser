@@ -2616,6 +2616,43 @@ CASES: tuple[Case, ...] = (
          notes="'ae' settled the member 'ma' beside it until #1543 "
                "(decisions/S3 2026-11-07 #1138's cost); now neither "
                "chunk is a credential that is no name"),
+    # ch, marked the same way: a family name written short (Telugu,
+    # Spanish, Urdu and Brazilian files), where the honour CH keeps its
+    # capitals.
+    Case("telugu_house_name_ch_written_short_is_a_family_name",
+         "Lakshmi Srinivas Ch",
+         {"given": "Lakshmi", "middle": "Srinivas", "family": "Ch"},
+         ambiguities=("suffix-or-name",),
+         classification="fix(#1543)",
+         notes="a Telugu house name written short (ORCID's family box: "
+               "India 152); 1.4.0 through 3.2.0 read suffix 'Ch', family "
+               "'Srinivas'"),
+    Case("spanish_second_surname_ch_written_short_is_a_family_name",
+         "Rosa María González Ch.",
+         {"given": "Rosa", "middle": "María González", "family": "Ch."},
+         ambiguities=("suffix-or-name",),
+         classification="fix(#1543)",
+         notes="a Spanish second surname written short; the first "
+               "surname reads as a middle name, as every unlisted double "
+               "surname does by default (rules/O6); 1.4.0 through 3.2.0 "
+               "read suffix 'Ch.'"),
+    Case("companion_of_honour_ch_keeps_its_suffix",
+         "Lord Michael Heseltine CH",
+         {"title": "Lord", "given": "Michael", "family": "Heseltine",
+          "suffix": "CH"},
+         classification="parity",
+         notes="the contrasting writing: the honour in capitals ending a "
+               "mixed-case name keeps its suffix (rules/S6)"),
+    Case("chaudhry_written_short_after_a_family_comma_is_a_title",
+         "Yadav, Ch. Sukhram Singh",
+         {"title": "Ch.", "given": "Sukhram", "middle": "Singh",
+          "family": "Yadav"},
+         ambiguities=("suffix-or-name",),
+         classification="parity",
+         notes="restores 1.4.0's reading: the bare credential opening "
+               "the part after the comma took the whole given name into "
+               "the suffix from 2.4.0 through 3.2.0; a period word heading "
+               "the given part is a title by rules/H2's shape"),
     # -- #797: credentials the comma path read as the given name because
     # no list held them (NPPES and ClinicalTrials.gov counts, in the
     # entries' notes). Listed, they end the name; a bare ambiguous one

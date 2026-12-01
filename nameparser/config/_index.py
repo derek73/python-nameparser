@@ -650,7 +650,7 @@ READINGS: tuple[tuple[str, tuple[tuple[str, str, tuple[tuple[str, object], ...]]
     ('cgp', (('en', 'credential', ()),)),
     ('cgr', (('en', 'credential', ()),)),
     ('cgsp', (('en', 'credential', ()),)),
-    ('ch', (('en', 'credential', ()),)),
+    ('ch', (('en', 'credential', ()), ('es', 'family', ()), ('pt-BR', 'family', ()), ('te', 'family', ()), ('ur', 'family', ()))),
     ('ch.ma', (('it', 'style', (('cased', 'Ch.ma'),)),)),
     ('ch.mo', (('it', 'style', (('cased', 'Ch.mo'),)),)),
     ('chagas', (('pt-BR', 'familiar', (('short_for', ('chaguinha',)),)),)),

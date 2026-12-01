@@ -2977,6 +2977,7 @@ SUFFIX_ACRONYMS_AMBIGUOUS: frozenset[str] = frozenset({
     'cep',
     'cera',
     'cet',
+    'ch',
     'che',
     'chi',
     'cia',

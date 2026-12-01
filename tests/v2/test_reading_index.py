@@ -401,7 +401,7 @@ def test_a_file_holding_only_familiar_readings_is_chosen_only_strictly(
 #: 2026-11-21, whose given readings id.toml writes, a strict Arabic
 #: choice reading imam and a strict Turkish one effendi as the title
 #: opening a name again, as 1.4.0 through 3.1.0 read both by default;
-#: en's 25 marked credentials, #1543 on 2026-11-30, whose name readings
+#: en's 26 marked credentials, #1543 on 2026-11-30, whose name readings
 #: each name's own language file writes, a strict English choice reading
 #: the credential as 2.0.0 through 3.2.0 did by default). A
 #: word leaves this table when a name reading is written in the chosen
@@ -413,7 +413,7 @@ STRICT_UNGATED = {
     "cs": {"st"},
     "de": {"ra"},
     "en": {"aas", "ab", "ae", "ame", "asla", "caia", "cams", "cap", "cas",
-           "ceh", "cem", "cep", "cet", "cia", "cip", "cro", "csep", "eit",
+           "ceh", "ch", "cem", "cep", "cet", "cia", "cip", "cro", "csep", "eit",
            "fala", "gri", "mem", "mls", "od", "pla", "ra", "rid", "usar"},
     "fil": {"del", "la", "san"},
     "fr": {"la", "marquis", "marquise", "saint", "st"},

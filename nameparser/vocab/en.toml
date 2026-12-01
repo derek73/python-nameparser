@@ -3418,7 +3418,7 @@ credential = {}
 
 [[word]]
 text = "ch"
-credential = {}
+credential = { note = "NPPES 170 US healthcare providers write it (healthcare only, August 2026 file), and GOV.UK the Companion of Honour (Lord Michael Heseltine CH). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "cha"
