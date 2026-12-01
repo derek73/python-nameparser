@@ -171,12 +171,11 @@
   "John Smith (MA/MBA)"       →  nickname="MA/MBA"
   "John Smith (MA, MBA)"      →  suffix="MA, MBA"
   ```
-- A Korean given name romanized with a hyphen between two syllables the vocabulary lists as credentials, one of them no name and no title, written in capitals or opening in lower case, reads as the credential, unreported after a comma: a name in capitals has no Title case for the writing to show, and `ae` and `ra` are such credentials, `ae` settling `ma`, a member, beside it.
+- A hyphenated name whose every chunk the vocabulary lists as a credential that is no name, written in capitals or opening in lower case, reads as the credential, unreported after a comma: a name in capitals has no Title case for the writing to show. Since `ae` took a name reading beside its credential, as `ra` had, the Korean given names this cost was written for read as the given name (`KIM, AE-RA` → given 'AE-RA'); the cost stands for any pair still listed so.
   ```
-  "KIM, AE-RA"                →  suffix="AE-RA"
-  "KIM, MA-AE"                →  suffix="MA-AE"
-  "Kim, AE-RA"                →  suffix="AE-RA"
-  "kim, ae-ra"                →  suffix="ae-ra"
+  "KIM, NP-RN"                →  suffix="NP-RN"
+  "kim, np-rn"                →  suffix="np-rn"
+  "KIM, AE-RA"                →  given="AE-RA"
   ```
 - A credential whose chunks are all typed in Title case reads as the name word its writing shows, since the writing is the cue and it cannot tell the two apart; after a comma the name is reversed around it.
   ```

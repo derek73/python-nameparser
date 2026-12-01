@@ -3395,11 +3395,12 @@ def test_a_choice_that_changes_nothing_leaves_the_sets_as_they_are() -> None:
      {"middle": "Bin", "family": "Hyun"}),
     # en's credential; 'Kim Min Ra' stood here, and 'Ra Min Jun' for
     # de's academic title, until #1483 gave ra ko.toml's name readings,
-    # which read it as a name with no choice
-    (("ko",), "Kim Min Ae", {"suffix": "Ae"},
-     {"family": "Ae", "suffix": ""}),
+    # which read it as a name with no choice, and 'Kim Min Ae' until
+    # #PRNUM gave ae en.toml's name readings beside its credential
+    (("ko",), "Kim Min Am", {"suffix": "Am"},
+     {"family": "Am", "suffix": ""}),
     # what adding en costs: its credential is back
-    (("ko", "en"), "Kim Min Ae", {"suffix": "Ae"}, {"suffix": "Ae"}),
+    (("ko", "en"), "Kim Min Am", {"suffix": "Am"}, {"suffix": "Am"}),
     # en's rank; 'Gen Hoshino' stood here until #999 made 'gen' a
     # title only in a phrase, which reads given 'Gen' with no choice
     (("ja",), "Capt Hoshino", {"title": "Capt"}, {"given": "Capt"}),
@@ -3921,11 +3922,12 @@ def test_what_does_not_report_the_order(text: str) -> None:
 
 
 @pytest.mark.parametrize("text", [
-    "PHUOC T DO", "Sigve N Aas, PhD", "Felicio S Neto", "Smith J. Jr."])
+    "PHUOC T DO", "Kavitha S MD, PhD", "Felicio S Neto", "Smith J. Jr."])
 def test_the_order_report_says_what_follows_the_word(text: str) -> None:
     # a word read as a suffix after the initials is no name word, so
     # the name has the shape; the text claims only the name words
     # (#1348 review: it said "followed only by initials")
+    # 'Sigve N Aas, PhD' stood here until #PRNUM read Aas as the surname
     order = [a for a in parse(text).ambiguities
              if a.kind is AmbiguityKind.ORDER]
     assert len(order) == 1

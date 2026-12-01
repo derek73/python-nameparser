@@ -2510,6 +2510,41 @@ CASES: tuple[Case, ...] = (
                "credential reading (rules/S6), so the reading is pinned in "
                "both directions; since #785 it reports nothing, the "
                "capitals settling the word"),
+    # -- #PRNUM: 27 bare credentials that real corpus names bear as
+    # surnames, marked ambiguous by a family reading (counts in each
+    # entry's note). A Title-case one ending a name keeps the surname;
+    # the credential after a comma, in capitals, keeps its suffix.
+    Case("norwegian_surname_aas_is_a_surname", "Kåre Aas",
+         {"given": "Kåre", "family": "Aas"},
+         ambiguities=("suffix-or-name",),
+         classification="fix(#PRNUM)",
+         notes="Aas, a Norwegian and Estonian surname, read as the AAS "
+               "credential with no family name before #PRNUM"),
+    Case("associate_degree_aas_after_a_comma_is_a_credential",
+         "John Smith, AAS",
+         {"given": "John", "family": "Smith", "suffix": "AAS"},
+         classification="parity",
+         notes="the contrasting writing: the marked credential after a "
+               "full name and a comma keeps its suffix"),
+    Case("nepali_surname_od_is_a_surname", "Hikmat Bahadur Od",
+         {"given": "Hikmat", "middle": "Bahadur", "family": "Od"},
+         ambiguities=("suffix-or-name",),
+         classification="fix(#PRNUM)",
+         notes="Od, the surname of Nepal's Od caste (17 of Nepal's 2022 "
+               "local candidates), read as the OD optometry credential "
+               "with no family name before #PRNUM"),
+    Case("optometry_od_after_a_comma_is_a_credential", "Jane Doe, OD",
+         {"given": "Jane", "family": "Doe", "suffix": "OD"},
+         classification="parity",
+         notes="the contrasting writing: NPPES's 60,923 optometrists "
+               "write it so, and the marked word keeps its suffix"),
+    Case("korean_given_name_ae_ra_after_a_family_comma", "KIM, AE-RA",
+         {"given": "AE-RA", "family": "KIM"},
+         classification="fix(#PRNUM)",
+         notes="every chunk of the hyphenated name was a credential that "
+               "is no name, so it read suffix 'AE-RA' (rules/S3's "
+               "accepted cost, decisions/S3 2026-10-25); ae's name "
+               "reading leaves ra and ae both names"),
     # -- #797: credentials the comma path read as the given name because
     # no list held them (NPPES and ClinicalTrials.gov counts, in the
     # entries' notes). Listed, they end the name; a bare ambiguous one

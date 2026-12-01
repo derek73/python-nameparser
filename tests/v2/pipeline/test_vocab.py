@@ -431,17 +431,17 @@ def test_period_joined_title_asks_every_chunk(text: str,
     ("I.-V.", False),       # its periods are not the chunk's
     ("I-V.", False),
     ("MS-V", True),         # one chunk is not
-    ("Ae-Ra", False),       # every chunk Title case: a hyphenated name
+    ("Np-Rn", False),       # every chunk Title case: a hyphenated name
     ("Md-Rn", False),
-    ("Ae-ra", False),       # the standard romanization's lower-case tail
-    ("ae-Ra", True),        # a name opens in Title case
+    ("Np-rn", False),       # the standard romanization's lower-case tail
+    ("np-Rn", True),        # a name opens in Title case
     ("Md-phd", False),
     ("PhD-Md", True),       # one chunk is not Title case
     ("Ph.D.-Md", True),
-    ("AE-RA", True),        # capitals: the cue cannot read a name in them
-    ("ae-ra", True),
-    ("Ae/Ra", True),        # a slash joins no name, so it takes no cue
-    ("Ae-Ra/Md", True),     # nor does a word holding a slash anywhere
+    ("NP-RN", True),        # capitals: the cue cannot read a name in them
+    ("np-rn", True),
+    ("Np/Rn", True),        # a slash joins no name, so it takes no cue
+    ("Np-Rn/Md", True),     # nor does a word holding a slash anywhere
     ("Md-v", False),        # a one-letter tail in lower case is a name's
     ("Phd-Md", False),      # a credential typed in Title case: S3 Accepted
     # a run of chunks listed whole, its slash or hyphen included, is one
@@ -457,7 +457,7 @@ def test_period_joined_title_asks_every_chunk(text: str,
     ("APRN-FNP-C", True),
     ("CPNP-PC/AC", False),  # a chunk neither listed nor of listed pieces
     ("OTR/L/X", False),
-    ("Ae-Ra/NP-C", True),   # a slash: no name cue, as before #1103
+    ("Np-Rn/NP-C", True),   # a slash: no name cue, as before #1103
     ("Smith-NP-C", False),  # a run does not admit a name chunk beside it
     ("Aprn-Fnp-c", False),  # written as a hyphenated name, never cut
     ("MD/EMT-I/85", True),  # a run of three chunks, as long as any listed
