@@ -2542,6 +2542,14 @@ CASES: tuple[Case, ...] = (
                "as an unlisted word does, where 1.4.0 through 3.2.0 read "
                "suffix 'ISO'. A caller who reads it adds the credential "
                "back (Lexicon.add('iso', kind='credential'))"),
+    Case("imperial_service_order_with_a_period_is_a_title",
+         "John Smith, ISO.",
+         {"title": "ISO.", "given": "John", "family": "Smith"},
+         classification="fix(#1540)",
+         notes="an accepted cost of refusing the credential: written with "
+               "a period after a full name and a comma, the honour reads as "
+               "an unlisted abbreviation does, a title by rules/H2's shape, "
+               "where 1.4.0 through 3.2.0 read suffix 'ISO.'"),
     # -- #797: credentials the comma path read as the given name because
     # no list held them (NPPES and ClinicalTrials.gov counts, in the
     # entries' notes). Listed, they end the name; a bare ambiguous one
