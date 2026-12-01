@@ -15,5 +15,5 @@ VERSION = (3, 2, 1)
 #: "dev" through the cycle, cleared at release. It normalizes to
 #: 3.2.1.dev0, which sorts above 3.2.0 and BELOW 3.2.1, so an install
 #: from master can never masquerade as the release it precedes.
-PRE_RELEASE = "dev"
+PRE_RELEASE = ""
 __version__ = ".".join(map(str, VERSION)) + PRE_RELEASE
