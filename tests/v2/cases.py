@@ -2510,6 +2510,46 @@ CASES: tuple[Case, ...] = (
                "credential reading (rules/S6), so the reading is pinned in "
                "both directions; since #785 it reports nothing, the "
                "capitals settling the word"),
+    # -- #1540: iso, the Imperial Service Order, is refused as a credential
+    # (en.toml's exclusion): the Japanese surname Iso dominates, and the
+    # ambiguous mark still took it written in capitals in a mixed-case name.
+    Case("japanese_surname_iso_is_a_surname", "Kenji Iso",
+         {"given": "Kenji", "family": "Iso"},
+         notes="磯, a Japanese surname written last in an English byline, "
+               "read as any unlisted word ending a name. 1.4.0 read family "
+               "'Iso' too; 2.0.0 through 3.2.0 read suffix 'Iso' with no "
+               "family name"),
+    Case("japanese_surname_iso_in_capitals_is_a_surname", "Kenji ISO",
+         {"given": "Kenji", "family": "ISO"},
+         notes="the surname in capitals in a name of mixed case, the shape "
+               "that decided removal over the ambiguous mark: marked, "
+               "rules/S6 read the capitals as the credential and left no "
+               "family name. 1.4.0 read family 'ISO' too; 2.0.0 through "
+               "3.2.0 read suffix 'ISO'"),
+    Case("imperial_service_order_after_a_comma_is_a_credential",
+         "John Smith, ISO",
+         {"given": "John", "family": "Smith", "suffix": "ISO"},
+         ambiguities=("suffix-or-name",),
+         notes="the honour after a full name and a comma, which rules/C6's "
+               "capitals shape still reads as a credential though no list "
+               "holds it, reporting the fork it took"),
+    Case("imperial_service_order_with_no_comma_is_the_surname",
+         "John Smith ISO",
+         {"given": "John", "middle": "Smith", "family": "ISO"},
+         classification="fix(#1540)",
+         notes="the accepted cost of refusing the credential: the honour "
+               "written in capitals with no comma reads as the family name, "
+               "as an unlisted word does, where 1.4.0 through 3.2.0 read "
+               "suffix 'ISO'. A caller who reads it adds the credential "
+               "back (Lexicon.add('iso', kind='credential'))"),
+    Case("imperial_service_order_with_a_period_is_a_title",
+         "John Smith, ISO.",
+         {"title": "ISO.", "given": "John", "family": "Smith"},
+         classification="fix(#1540)",
+         notes="an accepted cost of refusing the credential: written with "
+               "a period after a full name and a comma, the honour reads as "
+               "an unlisted abbreviation does, a title by rules/H2's shape, "
+               "where 1.4.0 through 3.2.0 read suffix 'ISO.'"),
     # -- #1543: 27 bare credentials that real corpus names bear as
     # surnames, marked ambiguous by a family reading (counts in each
     # entry's note). A Title-case one ending a name keeps the surname;

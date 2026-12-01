@@ -212,7 +212,9 @@ uv run sphinx-build -b html docs dist/docs
 # 7. Close the milestone of the minor just shipped and open one named for
 #    the next minor. Milestones are titled by minor, "X.Y" (3.2, 3.3), never
 #    "Next Release" (decided 2026-11-22), so the PRs of a cycle carry its
-#    number from the start. For 3.2.0:
+#    number from the start. A patch release gets a milestone of its own,
+#    titled "X.Y.Z" (3.2.1, opened 2026-11-30), and the tree's VERSION is
+#    set to it while it is the next release (step 9). For 3.2.0:
 #    MILESTONE=$(gh api repos/derek73/python-nameparser/milestones --jq '.[] | select(.title=="3.2") | .number')
 #    gh api -X PATCH repos/derek73/python-nameparser/milestones/$MILESTONE -f state=closed
 #    gh api -X POST repos/derek73/python-nameparser/milestones -f title="3.3"

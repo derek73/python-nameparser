@@ -3513,7 +3513,6 @@ SUFFIX_ACRONYMS: frozenset[str] = frozenset({
     'iom',
     'ipep',
     'ipm',
-    'iso',
     'issp-csp',
     'issp-sa',
     'itil',

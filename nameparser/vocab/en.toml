@@ -4688,7 +4688,9 @@ credential = {}
 
 [[word]]
 text = "iso"
-credential = {}
+[word.excluded.credential]
+reason = "ISO is the Imperial Service Order, a British honour, imported in 2015 from the UK post-nominals list posted on issue #7, and Iso is a Japanese surname (PatentsView 63 and ORCID 37 family boxes, most in Japan, data 2025) borne at the end of the name: no GOV.UK display name, ClinicalTrials.gov official or contact, or NPPES provider writes the honour (data 2026-10-31, 2026-11-18, August 2026 file), so the trailing name reading dominates (decisions/suffix-acronym-collisions). Marked ambiguous, it still took the surname written in capitals in a name of mixed case (Kenji ISO read suffix 'ISO', no family); a caller who reads the honour adds it back with Lexicon.add('iso', kind='credential')"
+issue = 1540
 
 [[word]]
 text = "issp-csp"
