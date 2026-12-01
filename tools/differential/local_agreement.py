@@ -13,7 +13,12 @@ corpora, whose family, middle and given names no one filed: `uit-vinames`
 and `vn-assembly` state a name whole, in the Vietnamese order, and their
 parts are derived by the convention a reader of the name assumes, first
 word the family name and last the given (local_uit.split), with
-`vn-assembly`'s title composed from the education its deputies state). What
+`vn-assembly`'s title composed from the education its deputies state;
+and the two PubMed Central corpora, whose parts the articles' JATS
+markup tags: `pmc-authors`' prefix, given names, surname and suffix with
+the degrees, the name composed from them, and `pmc-citations`' given
+names, surname and suffix, whose display name is not the boxes joined
+but the citation's text as written). What
 cldr_agreement.py does for the committed fields files, over names that
 are never committed -- so no CI run and no reviewer sees this score,
 and its record lives in the cache beside the corpus, where a re-run
@@ -39,7 +44,8 @@ instead of the default one, against a record of its own
 default's record and a pack's never stand for each other.
 
 The report prints counts and shapes, never a record: agreement overall
-and by the group a source states (a nationality, a country), the misses per field,
+and by the group a source states (a nationality, a country, a journal,
+the order a cited name was written in), the misses per field,
 the commonest disagreement shapes, a shape being each disagreeing
 field's word count as filed and as parsed (`middle 0->1, family 2->1` is
 a two-word surname whose first word was read as a middle name), and the
@@ -54,7 +60,8 @@ What counts:
 
 - Each field is compared case-folded, with periods dropped, commas read
   as spaces and runs of spaces read as one. The display name is the
-  boxes joined, so the parser sees the filer's own spelling, and the
+  boxes joined (`pmc-citations`' is the citation's own text, which the
+  boxes were tagged in), so the parser sees the filer's own spelling, and the
   fold only keeps a box's case, periods, commas or spacing from reading
   as a miss: a suffix typed into the surname box after a comma
   (`Smith, Jr.`) is the parser's family and suffix rejoined. A word
@@ -68,7 +75,8 @@ What counts:
   `OBE`) stood last in the display name, so it was typed into the last
   filled box, normally the surname: the parser's family is compared
   with its suffix appended, and the report counts the agreements that
-  needed it. Where it has one (`cz-candidates`' title after the name),
+  needed it. Where it has one (`cz-candidates`' title after the name,
+  the PMC corpora's suffix, `pmc-authors`' holding the degrees too),
   the suffix is compared with that box alone.
 - Where a source has a title box, a filed title the parser does not read as the title, holding a word
   the vocabulary lists in neither its titles nor its connectives, is
@@ -187,7 +195,13 @@ FIELDED = {local_corpora.PSC: Fielded(
     {"family": "family", "middle": "middle", "given": "given"}, group="gender"),
            local_corpora.VN: Fielded(
     {"title": "title", "family": "family", "middle": "middle", "given": "given"},
-    group="ethnicity", group_cased=True, sets_aside=False, group_floor=10)}
+    group="ethnicity", group_cased=True, sets_aside=False, group_floor=10),
+           local_corpora.PMC_AUTHORS: Fielded(
+    {"prefix": "title", "given": "given+middle", "family": "family",
+     "suffix": "suffix"}, group="journal", group_cased=True, group_floor=100),
+           local_corpora.PMC_CITATIONS: Fielded(
+    {"given": "given+middle", "family": "family", "suffix": "suffix"},
+    group="order", group_cased=True, group_floor=100)}
 #: The fewest records sharing a set-aside title for the report to print
 #: it: a word typed into the title box by this many filers is no one
 #: person's name.
