@@ -46,7 +46,6 @@
 
 - A surname the suffix vocabulary also holds, whole or as period-joined chunks every one of which counts (S3), written beside a bracketed note that is not a nickname, is read as the suffix, and the given name left beside it reads as the family name with nothing reported.
   ```
-  "Rewati Od (Mahar)"         →  family="Rewati"
   "Sumnime D.C(Oli)"          →  family="Sumnime"
   ```
 - The nickname may stand in any part of the name, and so may a bracketed clause read later as a credential (S1), but the one name word must stand in the first: a nickname alone before a comma leaves the word in the part after it, where neither the count nor the suffix reaches.

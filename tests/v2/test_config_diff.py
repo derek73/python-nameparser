@@ -338,9 +338,9 @@ def test_a_pack_choosing_no_language_is_stacked_with_its_tag() -> None:
     assert cd.gap_specs("pt-BR") == ("plain:PT_BR", "strict:PT_BR")
     assert cd.gap_specs("pt-PT") == ("plain:PT_PT", "strict:PT_PT")
     assert cd.gap_specs("vi") == ("plain:VI", "strict:VI")
-    # hu.toml holds no reading a parse reads, only exclusions, so the
+    # kk.toml holds no reading a parse reads, only exclusions, so the
     # plain side is the default, never an inert plain choice of the tag
-    assert cd.gap_specs("hu") == ("default", "strict:hu")
+    assert cd.gap_specs("kk") == ("default", "strict:kk")
 
 
 def test_a_group_is_placed_by_country_or_nationality() -> None:

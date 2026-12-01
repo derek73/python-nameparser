@@ -4,3 +4,7 @@ schema = 1
 text = "bwana"
 salutation = { gender = "m", expands = "Mr., sir", after_given = true, note = "borne as a given name: US SSA 5 births (2026-10-24); kept here, not as a `given` reading, which would make the title one only inside a title phrase (rules/H9)" }
 family = { wikidata = 1, as_of = 2026-10-24, note = "kept for after_given (decisions/H8)" }
+
+[[word]]
+text = "ame"
+family = { us_census_2010 = 105, wikidata = 5, as_of = 2026-11-30, note = "a Tanzanian surname and a given name (Omar Jecha Ame; ORCID's given box 56, US SSA 385 given): ORCID's family box 25 (TZ 3, BD 2, CN 1); PatentsView's family box 1 (FR 1); Wikidata family 5 (Papua New Guinea 1, Tanzania 1, Wakoku 1) (tools/name_usage.py ame --boxes, 2026-11-30); 9 names in the local corpora that a mixed- or lower-case Ame ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }

@@ -1265,7 +1265,7 @@
 {"name": "Francisco Giraldo Hernández", "given": "Francisco", "middle": "Giraldo", "family": "Hernández", "initials": "F. G. H."}
 {"name": "Francisco González Macías", "given": "Francisco", "middle": "González", "family": "Macías", "initials": "F. G. M."}
 {"name": "Francisco Gutiérrez Carreola", "given": "Francisco", "middle": "Gutiérrez", "family": "Carreola", "initials": "F. G. C."}
-{"name": "Francisco Hernández Pla", "given": "Francisco", "family": "Hernández", "suffix": "Pla", "initials": "F. H.", "capitalized_force": "Francisco Hernández PLA"}
+{"name": "Francisco Hernández Pla", "given": "Francisco", "middle": "Hernández", "family": "Pla", "ambiguities": ["SUFFIX_OR_NAME"], "alternatives": ["SUFFIX_OR_NAME: credential as suffix (vocabulary)"], "initials": "F. H. P."}
 {"name": "Francisco Inácio de Carvalho Moreira", "given": "Francisco", "middle": "Inácio", "family": "de Carvalho Moreira", "initials": "F. I. C. M."}
 {"name": "Francisco Javier Fortea Pérez", "given": "Francisco", "middle": "Javier Fortea", "family": "Pérez", "initials": "F. J. F. P."}
 {"name": "Francisco Javier Lorenzo Oroza", "given": "Francisco", "middle": "Javier Lorenzo", "family": "Oroza", "initials": "F. J. L. O."}
@@ -2736,8 +2736,7 @@
 {"name": "K.T. Smith", "given": "K.", "middle": "T.", "family": "Smith", "initials": "K. T. S."}
 {"name": "KALAM Alɛ Mustafa", "order": "FAMILY_FIRST", "given": "Alɛ", "middle": "Mustafa", "family": "KALAM", "initials": "A. M. K.", "capitalized_force": "Kalam Alɛ Mustafa"}
 {"name": "KANSULO Iiɖa", "order": "FAMILY_FIRST", "given": "Iiɖa", "family": "KANSULO", "initials": "I. K.", "capitalized_force": "Kansulo Iiɖa"}
-{"name": "KIM, AE-RA", "family": "KIM", "suffix": "AE-RA", "initials": "K.", "capitalized": "Kim, AE-RA"}
-{"name": "KIM, MA-AE", "family": "KIM", "suffix": "MA-AE", "initials": "K.", "capitalized": "Kim, MA-AE"}
+{"name": "KIM, MA-RN", "family": "KIM", "suffix": "MA-RN", "initials": "K.", "capitalized": "Kim, MA-RN"}
 {"name": "Kajal Patel Hiring Globally", "given": "Kajal", "middle": "Patel Hiring", "family": "Globally", "initials": "K. P. H. G."}
 {"name": "Kalniņa Aina", "order": "FAMILY_FIRST", "given": "Aina", "family": "Kalniņa", "initials": "A. K."}
 {"name": "Kamāl Yūsuf al-Ḥāǧǧ", "given": "Kamāl", "middle": "Yūsuf", "family": "al-Ḥāǧǧ", "initials": "K. Y. a.", "capitalized_force": "Kamāl Yūsuf Al-Ḥāǧǧ"}
@@ -2799,9 +2798,10 @@
 {"name": "Kilang．Ｍanah", "given": "Kilang．Ｍanah", "ambiguities": ["GIVEN_OR_FAMILY"], "alternatives": ["GIVEN_OR_FAMILY: name as family (position)"], "initials": "K."}
 {"name": "Kim Min Ho", "order": "FAMILY_FIRST", "given": "Min", "middle": "Ho", "family": "Kim", "initials": "M. H. K."}
 {"name": "Kim Yu.A.", "given": "Kim", "family": "Yu.A.", "ambiguities": ["SUFFIX_OR_NAME"], "alternatives": ["SUFFIX_OR_NAME: credential as suffix (shape)"], "initials": "K. Y."}
-{"name": "Kim, AE-RA", "family": "Kim", "suffix": "AE-RA", "initials": "K."}
 {"name": "Kim, Ae-Ra", "given": "Ae-Ra", "family": "Kim", "initials": "A. K."}
 {"name": "Kim, Jr.", "family": "Kim", "suffix": "Jr.", "initials": "K.", "generation": "Jr."}
+{"name": "Kim, NP-RN", "family": "Kim", "suffix": "NP-RN", "initials": "K."}
+{"name": "Kim, Np-Rn", "given": "Np-Rn", "family": "Kim", "initials": "N. K."}
 {"name": "Kim김민준씨, MA", "family": "Kim김민준", "suffix": "씨, MA", "initials": "K.", "honorifics": "씨"}
 {"name": "King Curtis", "given": "King", "family": "Curtis", "ambiguities": ["TITLE_OR_NAME"], "alternatives": ["TITLE_OR_NAME: title as title (vocabulary)"], "initials": "K. C."}
 {"name": "King Henry", "given": "King", "family": "Henry", "ambiguities": ["TITLE_OR_NAME"], "alternatives": ["TITLE_OR_NAME: title as title (vocabulary)"], "initials": "K. H."}
@@ -3856,7 +3856,6 @@
 {"name": "Rev. Sr. Nguyen Thi Mai", "order": "FAMILY_FIRST_GIVEN_LAST", "title": "Rev. Sr.", "given": "Mai", "middle": "Thi", "family": "Nguyen", "initials": "M. T. N."}
 {"name": "Rev. Sr. Smith, Mary", "title": "Rev. Sr.", "given": "Mary", "family": "Smith", "initials": "M. S."}
 {"name": "Rev. Sr. Wang Xiaoming", "order": "FAMILY_FIRST", "title": "Rev. Sr.", "given": "Xiaoming", "family": "Wang", "initials": "X. W."}
-{"name": "Rewati Od (Mahar)", "family": "Rewati", "suffix": "Od", "nickname": "Mahar", "initials": "R.", "capitalized_force": "\"Mahar\" Rewati OD"}
 {"name": "Reza Hossein Zadeh", "given": "Reza", "middle": "Hossein", "family": "Zadeh", "initials": "R. H. Z."}
 {"name": "Ricardo Bodenlle Corral", "given": "Ricardo", "middle": "Bodenlle", "family": "Corral", "initials": "R. B. C."}
 {"name": "Ricardo Legorreta Vilchis", "given": "Ricardo", "middle": "Legorreta", "family": "Vilchis", "initials": "R. L. V."}
@@ -5017,7 +5016,7 @@
 {"name": "juan y garcia", "given": "juan", "middle": "y", "family": "garcia", "initials": "j. y. g.", "capitalized": "Juan y Garcia"}
 {"name": "juan y-garcia", "given": "juan", "family": "y-garcia", "initials": "j. y.", "capitalized": "Juan Y-Garcia"}
 {"name": "juan y-garcia-lopez", "given": "juan", "family": "y-garcia-lopez", "initials": "j. y.", "capitalized": "Juan Y-Garcia-Lopez"}
-{"name": "kim, ae-ra", "family": "kim", "suffix": "ae-ra", "initials": "k.", "capitalized": "Kim, AE-RA"}
+{"name": "kim, np-rn", "family": "kim", "suffix": "np-rn", "initials": "k.", "capitalized": "Kim, NP-RN"}
 {"name": "lakshmi r s", "given": "lakshmi", "middle": "r", "family": "s", "ambiguities": ["ORDER"], "initials": "l. r. s.", "capitalized": "Lakshmi R S"}
 {"name": "larry james edward johnson v", "given": "larry", "middle": "james edward", "family": "johnson", "suffix": "v", "ambiguities": ["SUFFIX_OR_NAME"], "alternatives": ["SUFFIX_OR_NAME: initial as family (shape)"], "initials": "l. j. e. j.", "capitalized": "Larry James Edward Johnson V", "generation": "v"}
 {"name": "le Van Thanh", "given": "le", "family": "Van Thanh", "ambiguities": ["PARTICLE_OR_GIVEN"], "alternatives": ["PARTICLE_OR_GIVEN: particle as family (vocabulary)"], "initials": "l. T.", "capitalized_force": "Le van Thanh"}

@@ -30,3 +30,24 @@ text = "kıdemli"
 [word.excluded.generation]
 reason = "a rank word (Kıdemli onbaşı); Turkish writes Jr. or a parenthesis, (oğul)"
 issue = 661
+
+[[word]]
+text = "cem"
+given = { us_ssa = 109, wikidata = 357, as_of = 2026-11-30, note = "ORCID's given box 2350 (TR 809, US 40, DE 27); PatentsView's given box 118 (US 63, TR 26, DE 13) (tools/name_usage.py cem --boxes, 2026-11-30)" }
+family = { wikidata = 2, as_of = 2026-11-30, note = "a Turkish given name and surname (Ismail Cem): ORCID's family box 39 (TR 13, US 2, CY 1); PatentsView's family box 2 (CA 1, US 1); Wikidata family 2 (Turkey 1, Ottoman Empire 1, Kingdom of Denmark 1) (tools/name_usage.py cem --boxes, 2026-11-30); 9 names in the local corpora that a mixed- or lower-case Cem ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
+
+[[word]]
+text = "cet"
+family = { note = "a Turkish surname (Çet): ORCID's family box 6 (ID 1, SE 1, VN 1); PatentsView's family box 1 (CH 1) (tools/name_usage.py cet --boxes, 2026-11-30); 5 names in the local corpora that a mixed- or lower-case Cet ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
+
+[[word]]
+text = "cig"
+family = { note = "a Turkish surname (Çığ): ORCID's family box 3 (US 1); PatentsView's family box 2 (TR 2) (tools/name_usage.py cig --boxes, 2026-11-30); 3 names in the local corpora that a mixed- or lower-case Cig ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
+
+[[word]]
+text = "eit"
+family = { note = "a Turkish and Lebanese surname (Ulvi Eit, Mohamad Eit): ORCID's family box 4 (US 1); PatentsView's family box 1 (FR 1) (tools/name_usage.py eit --boxes, 2026-11-30); 2 names in the local corpora that a mixed- or lower-case Eit ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
+
+[[word]]
+text = "usar"
+family = { wikidata = 4, as_of = 2026-11-30, note = "a Turkish surname (Sıla Usar): ORCID's family box 6 (NG 1, TR 1, UA 1); Wikidata family 4 (Northern Cyprus 2, Turkey 1, Estonia 1) (tools/name_usage.py usar --boxes, 2026-11-30); 1 name in the local corpora that a mixed- or lower-case Usar ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }

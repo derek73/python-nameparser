@@ -14,6 +14,10 @@ reason = "rare, and also JR"
 issue = 679
 
 [[word]]
+text = "git"
+given = { note = "a Nepali given name (Git Bahadur Gurung, Git Kumari Roka): 12 of 126,981 name pairs of Nepal's 2022 local election candidates, every one a given name; ORCID's given box 9, family box 6 (tools/name_usage.py git --boxes, 2026-11-30)" }
+
+[[word]]
 text = "guru"
 given = { default = false, note = "a Nepali given name as well as a title (hi.toml, bn.toml, pa.toml): nepal-candidates holds 45 pairs whose romanization writes it (Guru 44, GURU 1), 44 distinct romanized names, 43 of them opening with it, and under a Nepali choice those 43 (Guru 42, GURU 1) read it as a name word, the default reading it as the title (tools/name_usage.py and snapshot.py --local nepal-candidates --languages ne, 2026-10-30); off by default, where a title is the commoner reading of the word, and turned on by a Nepali choice, which makes the title one only inside a title phrase (rules/H9)" }
 
@@ -24,3 +28,7 @@ given = { default = false, note = "the Devanagari spelling of guru, a Nepali giv
 [[word]]
 text = "श्री"
 given = { default = false, note = "a Nepali given-name element (Shree, Shri) as well as the salutation (hi.toml, mr.toml): nepal-candidates holds 220 pairs writing it (श्री 219, श्री. 1), 211 of which go from reading apart to reading alike under a Nepali choice, the romanization writing it as a name word (Shree in 191 of them, Shri in 6) (local_corpora.py alike nepal-candidates --languages ne, 2026-10-30); Wikidata 1 given (2026-10-24); off by default, where the salutation is the commoner reading, and turned on by a Nepali choice, which makes the title one only inside a title phrase (rules/H9)" }
+
+[[word]]
+text = "od"
+family = { note = "the surname of Nepal's Od caste (Hikmat Bahadur Od) and of Gujaratis in the UK (Shantaben Od): 17 of 126,981 name pairs of Nepal's 2022 local election candidates; ORCID's family box 16 (BD 1, BR 1, GH 1); PatentsView's family box 2 (SE 1, US 1) (tools/name_usage.py od --boxes, 2026-11-30); 22 names in the local corpora that a mixed- or lower-case Od ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }

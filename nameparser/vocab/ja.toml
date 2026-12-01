@@ -154,6 +154,10 @@ issue = 309
 note = "native script, so it cannot collide with a Latin-script name, and it is in no other shipped vocabulary"
 
 [[word]]
+text = "ae"
+family = { note = "a Japanese surname (Satoshi Ae): ORCID's family box 58 (IN 2, JP 2, EG 1); PatentsView's family box 10 (JP 10) (tools/name_usage.py ae --boxes, 2026-11-30); 4 names in the local corpora that a mixed- or lower-case Ae ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
+
+[[word]]
 text = "iso"
 family = { wikidata = 14, as_of = 2026-11-30, note = "a Japanese surname (磯) written last in English bylines: Wikidata is a lower bound (Japan 7); PatentsView's family box 63 inventors, 58 in Japan, and ORCID's 37 records, 14 in Japan; under 100 bearers in the US Census 2010, which with Wikidata's count under 20 is why the 2026-10-21 screen dropped it; the credential reading en.toml refuses (#1540)" }
 

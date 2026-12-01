@@ -2550,6 +2550,109 @@ CASES: tuple[Case, ...] = (
                "a period after a full name and a comma, the honour reads as "
                "an unlisted abbreviation does, a title by rules/H2's shape, "
                "where 1.4.0 through 3.2.0 read suffix 'ISO.'"),
+    # -- #1543: 25 bare credentials that real corpus names bear as
+    # names, marked ambiguous by a name reading filed in the name's own
+    # language (counts in each reading's note); git and cig lose the
+    # credential. A Title-case one ending a name keeps the name (rules/
+    # S6); after a full name and a comma, in capitals, the credential
+    # keeps its suffix.
+    Case("norwegian_surname_aas_is_a_surname", "Kåre Aas",
+         {"given": "Kåre", "family": "Aas"},
+         ambiguities=("suffix-or-name",),
+         classification="parity",
+         notes="restores 1.4.0's roles and adds the report: Aas, a "
+               "Norwegian and Estonian surname, read as the AAS "
+               "credential with no family name from 2.0.0 through 3.2.0; "
+               "in Title case in a mixed-case name it leans to the name "
+               "(rules/S6)"),
+    Case("associate_degree_aas_after_a_comma_is_a_credential",
+         "John Smith, AAS",
+         {"given": "John", "family": "Smith", "suffix": "AAS"},
+         classification="parity",
+         notes="the contrasting writing: the marked credential after a "
+               "full name and a comma keeps its suffix"),
+    Case("nepali_surname_od_is_a_surname", "Hikmat Bahadur Od",
+         {"given": "Hikmat", "middle": "Bahadur", "family": "Od"},
+         ambiguities=("suffix-or-name",),
+         classification="fix(#1543)",
+         notes="Od, the surname of Nepal's Od caste (17 of 126,981 name "
+               "pairs of Nepal's 2022 local candidates), read as the OD "
+               "credential "
+               "with no family name before #1543"),
+    Case("optometry_od_after_a_comma_is_a_credential", "Jane Doe, OD",
+         {"given": "Jane", "family": "Doe", "suffix": "OD"},
+         classification="parity",
+         notes="the contrasting writing: in capitals after a full name "
+               "and a comma the marked word keeps its suffix"),
+    Case("od_after_a_one_word_family_part_in_capitals_is_the_given_name",
+         "SMITH, OD",
+         {"given": "OD", "family": "SMITH"},
+         ambiguities=("suffix-or-name",),
+         classification="parity",
+         notes="1.4.0's reading, and the cost #1543 accepts: in a name "
+               "written wholly in capitals the case settles nothing, and "
+               "a marked word alone after a one-word family part is the "
+               "given name (rules/C4), as 'SMITH, MA' reads; 2.0.0 "
+               "through 3.2.0 read suffix 'OD'"),
+    Case("nepali_surname_od_beside_a_bracketed_clan_name",
+         "Rewati Od (Mahar)",
+         {"given": "Rewati", "family": "Od", "nickname": "Mahar"},
+         ambiguities=("suffix-or-name",),
+         classification="parity",
+         notes="restores 1.4.0's reading: rules/N3's accepted cost until "
+               "#1543, Od read as the credential, leaving 'Rewati' the "
+               "family name"),
+    Case("korean_given_name_ae_ra_after_a_family_comma", "KIM, AE-RA",
+         {"given": "AE-RA", "family": "KIM"},
+         classification="parity",
+         notes="restores 1.4.0's reading: 'ae', a credential that was no "
+               "name, settled 'ra' beside it, so 2.7.0 through 3.2.0 "
+               "read suffix 'AE-RA' (rules/S3's accepted cost, "
+               "decisions/S3 2026-10-25); with ae's name reading "
+               "neither chunk settles the other"),
+    Case("korean_given_name_ma_ae_after_a_family_comma", "KIM, MA-AE",
+         {"given": "MA-AE", "family": "KIM"},
+         classification="parity",
+         notes="'ae' settled the member 'ma' beside it until #1543 "
+               "(decisions/S3 2026-11-07 #1138's cost); now neither "
+               "chunk is a credential that is no name"),
+    # ch, marked the same way: a family name written short (Telugu,
+    # Spanish, Urdu and Brazilian files), where the honour CH keeps its
+    # capitals.
+    Case("telugu_house_name_ch_written_short_is_a_family_name",
+         "Lakshmi Srinivas Ch",
+         {"given": "Lakshmi", "middle": "Srinivas", "family": "Ch"},
+         ambiguities=("suffix-or-name",),
+         classification="fix(#1543)",
+         notes="a Telugu house name written short (ORCID's family box: "
+               "India 152); 1.4.0 through 3.2.0 read suffix 'Ch', family "
+               "'Srinivas'"),
+    Case("spanish_second_surname_ch_written_short_is_a_family_name",
+         "Rosa María González Ch.",
+         {"given": "Rosa", "middle": "María González", "family": "Ch."},
+         ambiguities=("suffix-or-name",),
+         classification="fix(#1543)",
+         notes="a Spanish second surname written short; the first "
+               "surname reads as a middle name, as every unlisted double "
+               "surname does by default (rules/O6); 1.4.0 through 3.2.0 "
+               "read suffix 'Ch.'"),
+    Case("companion_of_honour_ch_keeps_its_suffix",
+         "Lord Michael Heseltine CH",
+         {"title": "Lord", "given": "Michael", "family": "Heseltine",
+          "suffix": "CH"},
+         classification="parity",
+         notes="the contrasting writing: the honour in capitals ending a "
+               "mixed-case name keeps its suffix (rules/S6)"),
+    Case("chaudhry_written_short_after_a_family_comma_is_a_title",
+         "Yadav, Ch. Sukhram Singh",
+         {"title": "Ch.", "given": "Sukhram", "middle": "Singh",
+          "family": "Yadav"},
+         ambiguities=("suffix-or-name",),
+         classification="parity",
+         notes="restores 1.4.0's reading: the bare credential opening "
+               "the part after the comma took the whole given name into "
+               "the suffix from 2.4.0 through 3.2.0; a period word heading "
+               "the given part is a title by rules/H2's shape"),
     # -- #797: credentials the comma path read as the given name because
     # no list held them (NPPES and ClinicalTrials.gov counts, in the
     # entries' notes). Listed, they end the name; a bare ambiguous one
@@ -4814,7 +4917,8 @@ CASES: tuple[Case, ...] = (
          {"given": "Cem", "family": "Akin", "suffix": "M.D., Ph.D."},
          classification="parity",
          notes="Cem is a Turkish given name and 'cem' a listed "
-               "credential. 2.4.0 through 2.8.0 read family 'Cem Akin'"),
+               "credential, with a given reading beside it since #1543. "
+               "2.4.0 through 2.8.0 read family 'Cem Akin'"),
     Case("a_credential_behind_a_title_before_a_comma_is_a_name_word",
          "Dr. Md Rahman, Ing",
          {"title": "Dr.", "given": "Md", "family": "Rahman",
@@ -6590,10 +6694,11 @@ CASES: tuple[Case, ...] = (
     Case("a_hyphenated_given_name_in_title_case_stays_the_given_name",
          "Kim, Ae-Ra",
          {"given": "Ae-Ra", "family": "Kim"},
-         notes="pins rules/S3's name-writing cue: 'ae' and 'ra' are both "
-               "listed credentials, so without the cue the joined "
-               "reading takes the given name (as the spaced 'Kim, Ae "
-               "Ra' already loses it to the two credentials)"),
+         notes="rules/S3's name-writing cue read this when 'ae' was a "
+               "credential that is no name; since #1543 gave 'ae' a "
+               "name reading, as #1483 gave 'ra', the chunks settle "
+               "nothing and the vocabulary keeps the name too. The cue "
+               "alone is pinned by 'Kim, Np-Rn' in rules/S3"),
     Case("a_hyphenated_given_name_with_a_lower_case_tail_stays_the_name",
          "Shin Ae-ra",
          {"given": "Shin", "family": "Ae-ra"},

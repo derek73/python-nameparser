@@ -710,11 +710,11 @@
  "Q112723929/surname2-es/givenFirst": {
   "family": {
    "expected": "Hernández Pla",
-   "got": "Hernández"
-  },
-  "suffix": {
-   "expected": "",
    "got": "Pla"
+  },
+  "given_names": {
+   "expected": "Francisco",
+   "got": "Francisco Hernández"
   },
   "surname2": {
    "expected": "Pla",

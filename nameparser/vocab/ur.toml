@@ -31,3 +31,7 @@ same_as = "al-"
 [[word]]
 text = "اللہ"
 bound_second = { expands = "God", same_as = "الله", issue = 1072, note = "the Urdu spelling, with the Urdu heh (rules/P12, #1072)" }
+
+[[word]]
+text = "ch"
+family = { note = "Chaudhry written short as a surname at the end of a name (Safdar Nadeem Ch, Qamar Un Nisa Ch): ORCID's family box Pakistan 15 (tools/name_usage.py ch --boxes, 2026-11-30). Opening a name, Chaudhry written short with its period is a title by rules/H2's shape (decisions/H2), which this reading does not reach; after a family comma the bare credential took the given name into the suffix (Yadav, Ch. Sukhram Singh). The bare credential read it as a suffix with no family name (decisions/suffix-acronym-collisions, 2026-11-30)" }

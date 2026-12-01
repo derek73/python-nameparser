@@ -1871,7 +1871,7 @@ def test_a_set_apart_clause_trims_its_comma_off_the_word(text: str) -> None:
 #: two-spelling invariant below reads.
 _BRACKETED_WORDS = ("PhD", "Jr.", "MD/PhD", "MD-PhD", "md/phd", "Md-PhD",
                     "MD/PhD/MPH", "M.D./Ph.D.", "M.A./PhD", "Jr/Sr",
-                    "MD/Bob", "MA/PhD", "MA/MBA", "Smith-Jones", "Ae-Ra", "I-V",
+                    "MD/Bob", "MA/PhD", "MA/MBA", "Smith-Jones", "Ae-Ra", "Np-Rn", "I-V",
                     "MD/")
 
 #: The rows the guard moves, as the tree before #1088 read them, the
@@ -1890,7 +1890,7 @@ _UNGUARDED_EFFECT_1088 = {
 
 #: The grid's words S3 refuses, pinned apart from the predicate the
 #: test asks, so a refusal S3 lost would not move both sides at once.
-_REFUSED_JOINED = frozenset({"MD/Bob", "MA/MBA", "Smith-Jones", "Ae-Ra",
+_REFUSED_JOINED = frozenset({"MD/Bob", "MA/MBA", "Smith-Jones", "Ae-Ra", "Np-Rn",
                              "I-V", "MD/"})
 
 

@@ -2655,7 +2655,7 @@ credential = {}
 
 [[word]]
 text = "aas"
-credential = {}
+credential = { note = "NPPES 528 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "aba"
@@ -2719,7 +2719,7 @@ credential = { expands = "Academy of Certified Social Workers", note = "NPPES 3,
 
 [[word]]
 text = "ae"
-credential = {}
+credential = { note = "NPPES 8 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "aem"
@@ -2783,7 +2783,7 @@ credential = {}
 
 [[word]]
 text = "ame"
-credential = {}
+credential = { note = "NPPES 3 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "amft"
@@ -2863,7 +2863,7 @@ credential = {}
 
 [[word]]
 text = "asla"
-credential = {}
+credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "asp"
@@ -3044,15 +3044,15 @@ credential = { note = "NPPES 1 US healthcare provider writes it (healthcare only
 
 [[word]]
 text = "caia"
-credential = {}
+credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "cams"
-credential = {}
+credential = { note = "NPPES 36 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "cap"
-credential = {}
+credential = { note = "NPPES 761 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "capa"
@@ -3081,7 +3081,7 @@ credential = { note = "NPPES 0 US healthcare providers write it (healthcare only
 
 [[word]]
 text = "cas"
-credential = {}
+credential = { note = "NPPES 845 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "casac"
@@ -3286,7 +3286,7 @@ credential = {}
 
 [[word]]
 text = "ceh"
-credential = {}
+credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "cela"
@@ -3296,7 +3296,7 @@ credential = { note = "NPPES 1 US healthcare provider writes it (healthcare only
 
 [[word]]
 text = "cem"
-credential = {}
+credential = { note = "NPPES 3 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "ceng"
@@ -3304,7 +3304,7 @@ excluded = { credential = { reason = "C.Eng, Chartered Engineer, is the Chinese 
 
 [[word]]
 text = "cep"
-credential = {}
+credential = { note = "NPPES 127 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "cera"
@@ -3314,7 +3314,7 @@ credential = { note = "NPPES 0 US healthcare providers write it (healthcare only
 
 [[word]]
 text = "cet"
-credential = {}
+credential = { note = "NPPES 31 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "cf-slp"
@@ -3418,7 +3418,7 @@ credential = {}
 
 [[word]]
 text = "ch"
-credential = {}
+credential = { note = "NPPES 170 US healthcare providers write it (healthcare only, August 2026 file), and GOV.UK the Companion of Honour (Lord Michael Heseltine CH). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "cha"
@@ -3518,7 +3518,7 @@ credential = {}
 
 [[word]]
 text = "cia"
-credential = {}
+credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "cic"
@@ -3530,11 +3530,13 @@ credential = {}
 
 [[word]]
 text = "cig"
-credential = {}
+[word.excluded.credential]
+reason = "No expansion was recorded with the bare credential, and no NPPES provider, ClinicalTrials.gov official or FEC filer writes it; the name reading dominates at the end of a name (Koksal Cig, Alaz Cig read suffix 'Cig'), the first of #342's three answers (decisions/suffix-acronym-collisions, 2026-11-30)"
+issue = 1543
 
 [[word]]
 text = "cip"
-credential = {}
+credential = { note = "NPPES 55 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "cipm"
@@ -3787,7 +3789,7 @@ credential = { expands = "Certified Registered Nurse Practitioner", note = "NPPE
 
 [[word]]
 text = "cro"
-credential = {}
+credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "crp"
@@ -3827,7 +3829,7 @@ credential = {}
 
 [[word]]
 text = "csep"
-credential = {}
+credential = { note = "NPPES 1 US healthcare provider writes it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "csi"
@@ -4182,7 +4184,7 @@ credential = { note = "NPPES 12 US healthcare providers write it (healthcare onl
 
 [[word]]
 text = "eit"
-credential = {}
+credential = { note = "NPPES 2 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "els"
@@ -4290,7 +4292,7 @@ credential = {}
 
 [[word]]
 text = "fala"
-credential = {}
+credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "fashp"
@@ -4596,7 +4598,9 @@ credential = {}
 
 [[word]]
 text = "git"
-credential = {}
+[word.excluded.credential]
+reason = "No expansion was recorded with the bare credential, and no NPPES provider, ClinicalTrials.gov official or FEC filer writes it; the name reading dominates at the end of a name (Mrs Ginte Git read suffix 'Git'), the first of #342's three answers (decisions/suffix-acronym-collisions, 2026-11-30)"
+issue = 1543
 
 [[word]]
 text = "gm"
@@ -4616,7 +4620,7 @@ credential = {}
 
 [[word]]
 text = "gri"
-credential = {}
+credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "grp"
@@ -5109,7 +5113,7 @@ excluded = { credential = { reason = "Master of Education, 20,201 NPPES provider
 
 [[word]]
 text = "mem"
-credential = {}
+credential = { note = "NPPES 1 US healthcare provider writes it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "mendo"
@@ -5176,7 +5180,7 @@ credential = {}
 
 [[word]]
 text = "mls"
-credential = {}
+credential = { note = "NPPES 137 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "mlse"
@@ -5513,7 +5517,7 @@ credential = { expands = "Orthopaedic Clinical Specialist", note = "NPPES 2,208 
 
 [[word]]
 text = "od"
-credential = {}
+credential = { note = "NPPES 60,923 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "om"
@@ -5629,7 +5633,7 @@ issue = 797
 
 [[word]]
 text = "pla"
-credential = {}
+credential = { note = "NPPES 1 US healthcare provider writes it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "plpc"
@@ -5807,7 +5811,7 @@ credential = {}
 
 [[word]]
 text = "rid"
-credential = {}
+credential = { note = "NPPES 1 US healthcare provider writes it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "rkin"
@@ -6018,7 +6022,7 @@ credential = {}
 
 [[word]]
 text = "usar"
-credential = {}
+credential = { note = "NPPES 1 US healthcare provider writes it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "uscg"
