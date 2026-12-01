@@ -974,7 +974,7 @@ of four ways:
   is accepted and reads that language's file, there being none of its
   own.
 - **A language whose file holds no reading a parse reads yet**
-  (``hu``, whose file records only words kept out and familiar forms, which only name matching reads) raises ``ValueError``, a plain choice
+  (``kk``, whose file records only a word kept out) raises ``ValueError``, a plain choice
   of it changing nothing; a strict choice accepts it (`Which choices
   can be strict`_).
 
@@ -1051,9 +1051,9 @@ written in Latin letters meet those words by accident. Many common
 Korean syllables, romanized, are spelled like another language's
 word: ``Do`` like the Portuguese particle, ``Bin`` like the Arabic
 and Malay one. Korean's file holds
-one word written in Latin letters, ``Ra``, which it reads as a family
-name and a given name by default, so a ``ko`` choice settles none
-of the others, and a strict one reads each as a name word:
+two words written in Latin letters, ``Ra``, which it reads as a family
+name and a given name, and ``Ae``, a given name, so a ``ko`` choice
+settles none of the others, and a strict one reads each as a name word:
 
 .. doctest::
 
@@ -1146,12 +1146,12 @@ Which choices can be strict
   words and those in other scripts, so it raises ``ValueError`` and names a pack to
   add.
 - **A language whose file holds no reading a parse reads yet is
-  accepted.** ``hu.toml`` holds none, so a plain ``hu`` choice is
+  accepted.** ``kk.toml`` holds none, so a plain ``kk`` choice is
   refused (`Which tags are accepted`_); a strict one reads the other
   scripts' words and, in Latin
   letters, only the shared ones. Of the familiar forms and listed
-  spellings, which only name matching reads, it keeps ``hu.toml``'s and
-  the shared ones (``mul.toml``).
+  spellings, which only name matching reads, it keeps ``kk.toml``'s, of
+  which there are none yet, and the shared ones (``mul.toml``).
 
 Creating your own Locale
 -------------------------

@@ -3856,7 +3856,6 @@
 {"name": "Rev. Sr. Nguyen Thi Mai", "order": "FAMILY_FIRST_GIVEN_LAST", "title": "Rev. Sr.", "given": "Mai", "middle": "Thi", "family": "Nguyen", "initials": "M. T. N."}
 {"name": "Rev. Sr. Smith, Mary", "title": "Rev. Sr.", "given": "Mary", "family": "Smith", "initials": "M. S."}
 {"name": "Rev. Sr. Wang Xiaoming", "order": "FAMILY_FIRST", "title": "Rev. Sr.", "given": "Xiaoming", "family": "Wang", "initials": "X. W."}
-{"name": "Rewati Rn (Mahar)", "family": "Rewati", "suffix": "Rn", "nickname": "Mahar", "initials": "R.", "capitalized_force": "\"Mahar\" Rewati RN"}
 {"name": "Reza Hossein Zadeh", "given": "Reza", "middle": "Hossein", "family": "Zadeh", "initials": "R. H. Z."}
 {"name": "Ricardo Bodenlle Corral", "given": "Ricardo", "middle": "Bodenlle", "family": "Corral", "initials": "R. B. C."}
 {"name": "Ricardo Legorreta Vilchis", "given": "Ricardo", "middle": "Legorreta", "family": "Vilchis", "initials": "R. L. V."}

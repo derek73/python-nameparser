@@ -512,7 +512,7 @@ READINGS: tuple[tuple[str, tuple[tuple[str, str, tuple[tuple[str, object], ...]]
     ('candidate', (('en', 'occupation', ()),)),
     ('candido', (('pt-BR', 'familiar', (('short_for', ('candinho',)),)),)),
     ('canon', (('en', 'religious', ()),)),
-    ('cap', (('cs', 'family', ()), ('en', 'credential', ()))),
+    ('cap', (('cs', 'family', ()), ('de', 'family', ()), ('en', 'credential', ()))),
     ('capa', (('en', 'credential', ()), ('en', 'family', ()))),
     ('capm', (('en', 'credential', ()),)),
     ('capp', (('en', 'credential', ()), ('en', 'given', ()), ('en', 'family', ()))),

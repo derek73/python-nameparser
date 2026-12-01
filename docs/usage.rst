@@ -941,7 +941,7 @@ ru``); see :doc:`locales`. What a code does depends on what holds it:
 - **A pack's code** (``ru``) parses with that pack.
 - **A code no pack has, that is a language whose vocabulary file holds
   readings** (``ko``) chooses that language alone.
-- **A language whose file holds no reading a parse reads yet** (``hu``)
+- **A language whose file holds no reading a parse reads yet** (``kk``)
   needs ``--strict``.
 - **A pack's language with a region or script subtag** (``zh-CN``,
   ``zh-Hant``) exits naming the pack to use.

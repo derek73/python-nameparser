@@ -2550,10 +2550,12 @@ CASES: tuple[Case, ...] = (
                "a period after a full name and a comma, the honour reads as "
                "an unlisted abbreviation does, a title by rules/H2's shape, "
                "where 1.4.0 through 3.2.0 read suffix 'ISO.'"),
-    # -- #1543: 27 bare credentials that real corpus names bear as
-    # surnames, marked ambiguous by a family reading (counts in each
-    # entry's note). A Title-case one ending a name keeps the surname;
-    # the credential after a comma, in capitals, keeps its suffix.
+    # -- #1543: 25 bare credentials that real corpus names bear as
+    # names, marked ambiguous by a name reading filed in the name's own
+    # language (counts in each reading's note); git and cig lose the
+    # credential. A Title-case one ending a name keeps the name (rules/
+    # S6); after a full name and a comma, in capitals, the credential
+    # keeps its suffix.
     Case("norwegian_surname_aas_is_a_surname", "Kåre Aas",
          {"given": "Kåre", "family": "Aas"},
          ambiguities=("suffix-or-name",),
@@ -2586,19 +2588,20 @@ CASES: tuple[Case, ...] = (
          "SMITH, OD",
          {"given": "OD", "family": "SMITH"},
          ambiguities=("suffix-or-name",),
-         classification="fix(#1543)",
-         notes="the cost #1543 accepts: in a name written wholly in "
-               "capitals the case settles nothing, and a marked word "
-               "alone after a one-word family part is the given name "
-               "(rules/C4), as 'SMITH, MA' reads; before #1543 suffix "
-               "'OD'"),
+         classification="parity",
+         notes="1.4.0's reading, and the cost #1543 accepts: in a name "
+               "written wholly in capitals the case settles nothing, and "
+               "a marked word alone after a one-word family part is the "
+               "given name (rules/C4), as 'SMITH, MA' reads; 2.0.0 "
+               "through 3.2.0 read suffix 'OD'"),
     Case("nepali_surname_od_beside_a_bracketed_clan_name",
          "Rewati Od (Mahar)",
          {"given": "Rewati", "family": "Od", "nickname": "Mahar"},
          ambiguities=("suffix-or-name",),
-         classification="fix(#1543)",
-         notes="rules/N3's accepted cost until #1543: Od read as the "
-               "credential, leaving 'Rewati' the family name"),
+         classification="parity",
+         notes="restores 1.4.0's reading: rules/N3's accepted cost until "
+               "#1543, Od read as the credential, leaving 'Rewati' the "
+               "family name"),
     Case("korean_given_name_ae_ra_after_a_family_comma", "KIM, AE-RA",
          {"given": "AE-RA", "family": "KIM"},
          classification="parity",
