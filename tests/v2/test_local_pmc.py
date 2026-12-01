@@ -14,6 +14,7 @@ import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -120,6 +121,19 @@ def test_of_a_contributor_s_alternatives_the_latin_name_is_read(names: str) -> N
     assert pmc.author(ET.fromstring(contrib)) == {"name": "Bo Wú", "given": "Bo", "family": "Wú"}
     han = contrib.replace(latin, "")
     assert pmc.author(ET.fromstring(han)) == {"name": "波 吴", "given": "波", "family": "吴"}
+    # An alternative with no surname is no candidate, though it holds no
+    # letter that is not Latin.
+    empty = contrib.replace("<name-alternatives>", "<name-alternatives><name><surname/></name>")
+    assert pmc.author(ET.fromstring(empty)) == {"name": "Bo Wú", "given": "Bo", "family": "Wú"}
+
+
+@pytest.mark.parametrize(("text", "latin"), [
+    ("Bo Wú", True), ("Bo Wu\u0301", True), ("Gʻulomov Bo", True), ("Oʼroe", True),
+    ("Mª Roe", True), ("Ｗｕ", True), ("O'Roe-Fox 3", True),
+    ("吴 波", False), ("Иван Roe", False), ("Wu 波", False),
+])
+def test_a_name_is_latin_by_its_letters(text: str, latin: bool) -> None:
+    assert pmc._latin(text) is latin
 
 
 @pytest.mark.parametrize("contrib", [
@@ -393,20 +407,56 @@ def test_the_refusals_stand_at_their_shipped_shares(monkeypatch: pytest.MonkeyPa
         local.fetch(pmc.PMC_CITATIONS)
 
 
-def test_an_article_gone_since_the_listing_counts_toward_the_refusal(
-        monkeypatch: pytest.MonkeyPatch) -> None:
-    asked = _serve(monkeypatch, {"PMC100.1": _article(_WU), "PMC101.1": _article(_WU)})
+def _failing(monkeypatch: pytest.MonkeyPatch, asked: list[str], url: str, code: int) -> None:
+    """Answer `url` with an HTTP error of `code`, and the rest as before."""
     inner = urllib.request.urlopen
 
     def urlopen(request: urllib.request.Request, timeout: int) -> _Response:
-        if request.full_url == _xml_url("PMC101.1"):
-            asked.append(request.full_url)
-            raise urllib.error.HTTPError(request.full_url, 404, "Not Found", {}, None)  # type: ignore[arg-type]
+        if request.full_url == url:
+            asked.append(url)
+            raise urllib.error.HTTPError(url, code, "Refused", {}, None)  # type: ignore[arg-type]
         return inner(request, timeout=timeout)
     monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+
+
+@pytest.mark.parametrize("url_of", [_meta_url, _xml_url], ids=["metadata", "XML"])
+def test_an_article_gone_since_the_listing_counts_toward_the_refusal(
+        monkeypatch: pytest.MonkeyPatch, url_of: Callable[[str], str]) -> None:
+    asked = _serve(monkeypatch, {"PMC100.1": _article(_WU), "PMC101.1": _article(_WU)})
+    _failing(monkeypatch, asked, url_of("PMC101.1"), 404)
     with pytest.raises(ValueError, match="1 of 2 articles did not read"):
         local.fetch(pmc.PMC_AUTHORS)
-    assert asked.count(_xml_url("PMC101.1")) == 1
+    assert asked.count(url_of("PMC101.1")) == 1
+
+
+@pytest.mark.parametrize("url_of", [_meta_url, _xml_url], ids=["metadata", "XML"])
+@pytest.mark.parametrize("code", [403, 500])
+def test_an_article_the_bucket_refuses_fails_the_fetch(
+        monkeypatch: pytest.MonkeyPatch, url_of: Callable[[str], str], code: int) -> None:
+    # Only a 404 is an article gone: any other error, once retried, is
+    # the fetch's, never one more article under the share read past.
+    asked = _serve(monkeypatch, {f"PMC{100 + i}.1": _article(_WU) for i in range(200)})
+    _failing(monkeypatch, asked, url_of("PMC101.1"), code)
+    with pytest.raises(urllib.error.HTTPError):
+        local.fetch(pmc.PMC_AUTHORS)
+
+
+def test_a_run_reaching_the_next_start_s_stretch_leaves_it_to_that_start(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    # The stub's first start lists every key; PMC1100.1 belongs to the
+    # second start, whose listing here is empty, so it is never read.
+    asked = _serve(monkeypatch, {"PMC100.1": _article(_WU), "PMC1100.1": _article(_ROE)})
+    corpus = local.fetch(pmc.PMC_AUTHORS)
+    assert [r["article"] for r in corpus.records] == ["PMC100.1"]
+    assert corpus.meta["detail"]["articles"] == 1
+    assert _meta_url("PMC1100.1") not in asked
+
+
+def test_the_data_date_is_the_newest_among_the_versions_sampled(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    # Listed in text order, the older version PMC100.9 is dated last.
+    _serve(monkeypatch, {"PMC100.10": _article(_WU), "PMC100.9": _article(_WU)})
+    assert local.fetch(pmc.PMC_AUTHORS).meta["data_date"] == "2026-11-01T00:00:00.000Z"
 
 
 def test_articles_naming_no_journal_are_refused_past_their_share(

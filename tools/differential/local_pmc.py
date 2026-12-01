@@ -95,7 +95,7 @@ PMC_RUN = 2
 PMC_THREADS = 16
 #: How the articles are read (read_article): a change bumps it, and a
 #: corpus read by another version, or sampled otherwise, is refused.
-PMC_READ_VERSION = 2
+PMC_READ_VERSION = 3
 #: The share of sampled articles a fetch reads past before refusing:
 #: XML that does not parse, metadata that is not the object the bucket's
 #: README describes for that article, and an article gone between the
@@ -186,17 +186,21 @@ def order_of(name: ET.Element) -> str:
 
 
 def _latin(text: str) -> bool:
-    """Whether every letter of `text` is a Latin one."""
-    return all(unicodedata.name(c, "").startswith("LATIN") for c in text if c.isalpha())
+    """Whether every letter of `text` is a Latin one, a fullwidth one
+    included; a modifier letter (the okina of `Gʻulomov`) and the
+    ordinals of `Mª` are read past, as marks a Latin name is written with."""
+    return all("LATIN" in unicodedata.name(c, "") for c in text
+               if c.isalpha() and unicodedata.category(c) != "Lm" and c not in "ªº")
 
 
 def _named(contrib: ET.Element) -> ET.Element | None:
     """A contributor's `<name>`: its own, or of its alternatives the
-    first written wholly in Latin letters, else the first."""
+    first holding a surname and written wholly in Latin letters, else
+    the first holding a surname."""
     name = contrib.find("name")
     if name is not None:
         return name
-    names = contrib.findall("name-alternatives/name")
+    names = [n for n in contrib.findall("name-alternatives/name") if _text(n.find("surname"))]
     return next((n for n in names if _latin(_text(n))), names[0] if names else None)
 
 
