@@ -306,6 +306,7 @@ def _article(key: str) -> tuple[dict[str, Any], tuple[str, list[dict[str, str]],
     except urllib.error.HTTPError as exc:
         if exc.code != 404:
             raise
+        exc.close()  # an HTTPError holds the response open
         return "gone"
     except ValueError:
         return "bad_metadata"
@@ -316,6 +317,7 @@ def _article(key: str) -> tuple[dict[str, Any], tuple[str, list[dict[str, str]],
     except urllib.error.HTTPError as exc:
         if exc.code != 404:
             raise
+        exc.close()  # an HTTPError holds the response open
         return "gone"
     except ValueError:
         return "unparsed"

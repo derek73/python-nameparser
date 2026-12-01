@@ -437,8 +437,10 @@ def test_an_article_the_bucket_refuses_fails_the_fetch(
     # the fetch's, never one more article under the share read past.
     asked = _serve(monkeypatch, {f"PMC{100 + i}.1": _article(_WU) for i in range(200)})
     _failing(monkeypatch, asked, url_of("PMC101.1"), code)
-    with pytest.raises(urllib.error.HTTPError):
+    with pytest.raises(urllib.error.HTTPError) as raised:
         local.fetch(pmc.PMC_AUTHORS)
+    assert raised.value.code == code
+    raised.value.close()  # an HTTPError holds the response open
 
 
 def test_a_run_reaching_the_next_start_s_stretch_leaves_it_to_that_start(
