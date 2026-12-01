@@ -543,7 +543,7 @@ def test_the_field_sweep_sees_the_claims_it_checks() -> None:
     # family-first row under its declared policy); 2419 -> 2425 the same
     # day, its second review's 'Imam Dr. Musa Bello' and 'Sheriff Deputy
     # John Smith' under three orders; 2425 -> 2431 on 2026-11-30,
-    # #PRNUM's 'Kåre Aas' and 'Hikmat Bahadur Od' reporting
+    # #1543's 'Kåre Aas' and 'Hikmat Bahadur Od' reporting
     # suffix-or-name under three orders.
     assert claims == 2431, (
         f"the field sweep checks {claims} claims, recorded as 2431 on "

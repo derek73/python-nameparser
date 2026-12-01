@@ -2656,7 +2656,7 @@ credential = {}
 [[word]]
 text = "aas"
 family = { us_census_2010 = 238, wikidata = 144, as_of = 2026-11-30, note = "a Norwegian and Estonian surname (Kåre Aas, Taavi Aas): ORCID's family box 70 (NO 23, US 4, DE 1); PatentsView's family box 26 (NO 15, US 6, GB 2); Wikidata family 144 (Norway 103, Estonia 20, Finland 2) (tools/name_usage.py aas --boxes, 2026-11-30); 67 names in the local corpora that a mixed- or lower-case Aas ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 528 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 528 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "aba"
@@ -2722,7 +2722,7 @@ credential = { expands = "Academy of Certified Social Workers", note = "NPPES 3,
 text = "ae"
 family = { note = "a Japanese surname (Satoshi Ae): ORCID's family box 58 (IN 2, JP 2, EG 1); PatentsView's family box 10 (JP 10) (tools/name_usage.py ae --boxes, 2026-11-30); 4 names in the local corpora that a mixed- or lower-case Ae ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
 given = { wikidata = 1, as_of = 2026-11-30, note = "a Korean given name, written as a syllable of its own (Lee Jung Ae, KIM, AE-RA): ORCID's given box 375 (KR 76, US 19, NL 6); PatentsView's given box 177 (KR 163, US 8, CA 2) (tools/name_usage.py ae --boxes, 2026-11-30)" }
-credential = { note = "NPPES 8 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 8 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "aem"
@@ -2787,7 +2787,7 @@ credential = {}
 [[word]]
 text = "ame"
 family = { us_census_2010 = 105, wikidata = 5, as_of = 2026-11-30, note = "a Tanzanian and Ethiopian surname (Omar Jecha Ame): ORCID's family box 25 (TZ 3, BD 2, CN 1); PatentsView's family box 1 (FR 1); Wikidata family 5 (Papua New Guinea 1, Tanzania 1, Wakoku 1) (tools/name_usage.py ame --boxes, 2026-11-30); 9 names in the local corpora that a mixed- or lower-case Ame ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 3 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 3 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "amft"
@@ -2868,7 +2868,7 @@ credential = {}
 [[word]]
 text = "asla"
 family = { wikidata = 4, as_of = 2026-11-30, note = "a Norwegian and Algerian surname (Erik Asla, Souad Asla): ORCID's family box 14 (AR 2, EG 1, US 1); PatentsView's family box 1 (US 1); Wikidata family 4 (Norway 2, Finland 1) (tools/name_usage.py asla --boxes, 2026-11-30); 2 names in the local corpora that a mixed- or lower-case Asla ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "asp"
@@ -3050,17 +3050,17 @@ credential = { note = "NPPES 1 US healthcare provider writes it (healthcare only
 [[word]]
 text = "caia"
 family = { wikidata = 2, as_of = 2026-11-30, note = "a Romanian and Italian surname (Sorin Caia, Francesco Caia): ORCID's family box 10 (IT 2, PT 2, AU 1); PatentsView's family box 2 (FR 1, US 1); Wikidata family 2 (Romania 1) (tools/name_usage.py caia --boxes, 2026-11-30); 9 names in the local corpora that a mixed- or lower-case Caia ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "cams"
 family = { note = "a Belgian surname (Eddy Luc Cams): ORCID's family box 5 (MO 1); PatentsView's family box 1 (BE 1) (tools/name_usage.py cams --boxes, 2026-11-30); 2 names in the local corpora that a mixed- or lower-case Cams ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 36 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 36 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "cap"
 family = { us_census_2010 = 865, wikidata = 19, as_of = 2026-11-30, note = "a Czech, Austrian and Turkish surname (Josef Cap, Hüseyin Cap): ORCID's family box 56 (US 7, VN 4, AT 2); PatentsView's family box 23 (US 11, DE 4, CZ 3); Wikidata family 19 (France 3, Austria 2, Argentina 2) (tools/name_usage.py cap --boxes, 2026-11-30); 23 names in the local corpora that a mixed- or lower-case Cap ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 761 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 761 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "capa"
@@ -3090,7 +3090,7 @@ credential = { note = "NPPES 0 US healthcare providers write it (healthcare only
 [[word]]
 text = "cas"
 family = { us_census_2010 = 151, wikidata = 4, as_of = 2026-11-30, note = "an Italian and Brazilian surname (Dei Cas, Da Cas): ORCID's family box 58 (BR 10, IT 3, IN 2); PatentsView's family box 3 (BE 2, FR 1); Wikidata family 4 (France 2) (tools/name_usage.py cas --boxes, 2026-11-30); 12 names in the local corpora that a mixed- or lower-case Cas ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 845 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 845 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "casac"
@@ -3296,7 +3296,7 @@ credential = {}
 [[word]]
 text = "ceh"
 family = { us_census_2010 = 169, wikidata = 1, as_of = 2026-11-30, note = "a Slovenian, Czech and Mayan surname (Čeh, Guerrero Ceh): ORCID's family box 31 (MX 8, BE 2, CA 2); PatentsView's family box 5 (CA 2, US 2, SI 1) (tools/name_usage.py ceh --boxes, 2026-11-30); 12 names in the local corpora that a mixed- or lower-case Ceh ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "cela"
@@ -3308,7 +3308,7 @@ credential = { note = "NPPES 1 US healthcare provider writes it (healthcare only
 text = "cem"
 family = { wikidata = 2, as_of = 2026-11-30, note = "a Turkish given name and surname (Ismail Cem): ORCID's family box 39 (TR 13, US 2, CY 1); PatentsView's family box 2 (CA 1, US 1); Wikidata family 2 (Turkey 1, Ottoman Empire 1, Kingdom of Denmark 1) (tools/name_usage.py cem --boxes, 2026-11-30); 9 names in the local corpora that a mixed- or lower-case Cem ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
 given = { us_ssa = 109, wikidata = 357, as_of = 2026-11-30, note = "ORCID's given box 2350 (TR 809, US 40, DE 27); PatentsView's given box 118 (US 63, TR 26, DE 13) (tools/name_usage.py cem --boxes, 2026-11-30)" }
-credential = { note = "NPPES 3 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 3 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "ceng"
@@ -3317,7 +3317,7 @@ excluded = { credential = { reason = "C.Eng, Chartered Engineer, is the Chinese 
 [[word]]
 text = "cep"
 family = { wikidata = 1, as_of = 2026-11-30, note = "a Czech, Slovenian and Turkish surname (Aleš Cep, Casey Cep): ORCID's family box 9 (CZ 2, SI 1, TR 1) (tools/name_usage.py cep --boxes, 2026-11-30); 5 names in the local corpora that a mixed- or lower-case Cep ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 127 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 127 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "cera"
@@ -3328,7 +3328,7 @@ credential = { note = "NPPES 0 US healthcare providers write it (healthcare only
 [[word]]
 text = "cet"
 family = { note = "a Turkish surname (Çet): ORCID's family box 6 (ID 1, SE 1, VN 1); PatentsView's family box 1 (CH 1) (tools/name_usage.py cet --boxes, 2026-11-30); 5 names in the local corpora that a mixed- or lower-case Cet ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 31 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 31 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "cf-slp"
@@ -3533,7 +3533,7 @@ credential = {}
 [[word]]
 text = "cia"
 family = { us_census_2010 = 138, wikidata = 4, as_of = 2026-11-30, note = "a Spanish and Brazilian surname (Sancho Cía, Quiroga Cía): ORCID's family box 41 (BR 9, PH 3, ES 2); PatentsView's family box 4 (ES 2, FR 1, IT 1); Wikidata family 4 (Spain 1) (tools/name_usage.py cia --boxes, 2026-11-30); 9 names in the local corpora that a mixed- or lower-case Cia ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "cic"
@@ -3546,12 +3546,12 @@ credential = {}
 [[word]]
 text = "cig"
 family = { note = "a Turkish surname (Çığ): ORCID's family box 3 (US 1); PatentsView's family box 2 (TR 2) (tools/name_usage.py cig --boxes, 2026-11-30); 3 names in the local corpora that a mixed- or lower-case Cig ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "cip"
 family = { note = "a Czech surname (Cíp): ORCID's family box 5; PatentsView's family box 2 (AT 1, CZ 1) (tools/name_usage.py cip --boxes, 2026-11-30); 2 names in the local corpora that a mixed- or lower-case Cip ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 55 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 55 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "cipm"
@@ -3805,7 +3805,7 @@ credential = { expands = "Certified Registered Nurse Practitioner", note = "NPPE
 [[word]]
 text = "cro"
 family = { note = "an Italian surname (Francesco Cro, Suzie Cro): ORCID's family box 5 (GB 1, US 1); PatentsView's family box 3 (BE 1, IT 1, US 1) (tools/name_usage.py cro --boxes, 2026-11-30); 3 names in the local corpora that a mixed- or lower-case Cro ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "crp"
@@ -3846,7 +3846,7 @@ credential = {}
 [[word]]
 text = "csep"
 family = { note = "a Hungarian surname (Csép): ORCID's family box 1 (tools/name_usage.py csep --boxes, 2026-11-30); 1 name in the local corpora that a mixed- or lower-case Csep ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 1 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 1 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "csi"
@@ -4202,7 +4202,7 @@ credential = { note = "NPPES 12 US healthcare providers write it (healthcare onl
 [[word]]
 text = "eit"
 family = { note = "a Turkish and Lebanese surname (Ulvi Eit, Mohamad Eit): ORCID's family box 4 (US 1); PatentsView's family box 1 (FR 1) (tools/name_usage.py eit --boxes, 2026-11-30); 2 names in the local corpora that a mixed- or lower-case Eit ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 2 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 2 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "els"
@@ -4311,7 +4311,7 @@ credential = {}
 [[word]]
 text = "fala"
 family = { us_census_2010 = 167, wikidata = 3, as_of = 2026-11-30, note = "a Romanian and Polynesian surname (Valeriu Fala, Bede Fala): ORCID's family box 19 (MD 3, US 2, BR 1); PatentsView's family box 3 (US 2, IE 1); Wikidata family 3 (United States 1, New Zealand 1) (tools/name_usage.py fala --boxes, 2026-11-30); 8 names in the local corpora that a mixed- or lower-case Fala ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "fashp"
@@ -4618,7 +4618,7 @@ credential = {}
 [[word]]
 text = "git"
 family = { note = "a Lithuanian surname (Ginte Git): ORCID's family box 6 (DE 1, GB 1, MY 1) (tools/name_usage.py git --boxes, 2026-11-30); 1 name in the local corpora that a mixed- or lower-case Git ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "gm"
@@ -4639,7 +4639,7 @@ credential = {}
 [[word]]
 text = "gri"
 family = { wikidata = 1, as_of = 2026-11-30, note = "an Italian surname (Antonio Gri): ORCID's family box 6 (IT 1, US 1); PatentsView's family box 1 (FR 1); Wikidata family 1 (Estonia 1) (tools/name_usage.py gri --boxes, 2026-11-30); 1 name in the local corpora that a mixed- or lower-case Gri ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 0 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "grp"
@@ -5131,7 +5131,7 @@ excluded = { credential = { reason = "Master of Education, 20,201 NPPES provider
 [[word]]
 text = "mem"
 family = { wikidata = 1, as_of = 2026-11-30, note = "a French surname (Dika Mem): ORCID's family box 9 (BR 1, DE 1); Wikidata family 1 (France 1) (tools/name_usage.py mem --boxes, 2026-11-30); 1 name in the local corpora that a mixed- or lower-case Mem ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 1 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 1 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "mendo"
@@ -5199,7 +5199,7 @@ credential = {}
 [[word]]
 text = "mls"
 family = { note = "a Czech surname (Jiří Mls): ORCID's family box 7 (CZ 3, BB 1, US 1) (tools/name_usage.py mls --boxes, 2026-11-30); 4 names in the local corpora that a mixed- or lower-case Mls ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 137 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 137 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "mlse"
@@ -5537,7 +5537,7 @@ credential = { expands = "Orthopaedic Clinical Specialist", note = "NPPES 2,208 
 [[word]]
 text = "od"
 family = { note = "the surname of Nepal's Od caste (Hikmat Bahadur Od) and of Gujaratis in the UK (Shantaben Od): 17 of 126,981 name pairs of Nepal's 2022 local election candidates; ORCID's family box 16 (BD 1, BR 1, GH 1); PatentsView's family box 2 (SE 1, US 1) (tools/name_usage.py od --boxes, 2026-11-30); 22 names in the local corpora that a mixed- or lower-case Od ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 60,923 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 60,923 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "om"
@@ -5654,7 +5654,7 @@ issue = 797
 [[word]]
 text = "pla"
 family = { us_census_2010 = 936, wikidata = 106, as_of = 2026-11-30, note = "a Catalan and Spanish surname (Josep Pla, Hernández Pla): ORCID's family box 235 (ES 82, US 8, CU 6); PatentsView's family box 41 (ES 22, US 11, FR 6); Wikidata family 106 (Spain 67, France 10, Argentina 3) (tools/name_usage.py pla --boxes, 2026-11-30); 51 names in the local corpora that a mixed- or lower-case Pla ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 1 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 1 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "plpc"
@@ -5833,7 +5833,7 @@ credential = {}
 [[word]]
 text = "rid"
 family = { wikidata = 11, as_of = 2026-11-30, note = "a German surname (Thomas Rid): ORCID's family box 6 (DE 1, PK 1); PatentsView's family box 4 (DE 2, BG 1, US 1); Wikidata family 11 (Germany 2) (tools/name_usage.py rid --boxes, 2026-11-30); 2 names in the local corpora that a mixed- or lower-case Rid ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 1 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 1 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "rkin"
@@ -6045,7 +6045,7 @@ credential = {}
 [[word]]
 text = "usar"
 family = { wikidata = 4, as_of = 2026-11-30, note = "a Turkish surname (Sıla Usar): ORCID's family box 6 (NG 1, TR 1, UA 1); Wikidata family 4 (Northern Cyprus 2, Turkey 1, Estonia 1) (tools/name_usage.py usar --boxes, 2026-11-30); 1 name in the local corpora that a mixed- or lower-case Usar ends read it as the suffix (2026-11-30). The bare credential read it as a suffix with no family (decisions/suffix-acronym-collisions, 2026-11-30)" }
-credential = { note = "NPPES 1 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 99999 }
+credential = { note = "NPPES 1 US healthcare providers write it (healthcare only, August 2026 file). Marked on C-i: a surname a real corpus name bears where the bare credential read it as a suffix", issue = 1543 }
 
 [[word]]
 text = "uscg"

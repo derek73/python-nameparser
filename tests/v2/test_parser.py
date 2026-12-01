@@ -3396,7 +3396,7 @@ def test_a_choice_that_changes_nothing_leaves_the_sets_as_they_are() -> None:
     # en's credential; 'Kim Min Ra' stood here, and 'Ra Min Jun' for
     # de's academic title, until #1483 gave ra ko.toml's name readings,
     # which read it as a name with no choice, and 'Kim Min Ae' until
-    # #PRNUM gave ae en.toml's name readings beside its credential
+    # #1543 gave ae en.toml's name readings beside its credential
     (("ko",), "Kim Min Am", {"suffix": "Am"},
      {"family": "Am", "suffix": ""}),
     # what adding en costs: its credential is back
@@ -3927,7 +3927,7 @@ def test_the_order_report_says_what_follows_the_word(text: str) -> None:
     # a word read as a suffix after the initials is no name word, so
     # the name has the shape; the text claims only the name words
     # (#1348 review: it said "followed only by initials")
-    # 'Sigve N Aas, PhD' stood here until #PRNUM read Aas as the surname
+    # 'Sigve N Aas, PhD' stood here until #1543 read Aas as the surname
     order = [a for a in parse(text).ambiguities
              if a.kind is AmbiguityKind.ORDER]
     assert len(order) == 1
