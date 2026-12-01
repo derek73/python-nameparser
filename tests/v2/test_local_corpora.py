@@ -3595,15 +3595,15 @@ def test_no_module_imports_a_sibling_constant() -> None:
     # module. A `from local_x import CONSTANT` would bind a second name a
     # patch on local_x cannot reach, and a test could pass with its guard
     # off. The modules are SOURCES' own, so a new source is covered. PSC,
-    # JRC, ORCID, PV, VOLBY, DOF, UIT, VN, PARLIAMENTS, MY, CTGOV_OFFICIALS and
-    # CTGOV_CONTACTS are sources' names, keys of
+    # JRC, ORCID, PV, VOLBY, DOF, UIT, VN, PARLIAMENTS, MY, PMC_AUTHORS,
+    # PMC_CITATIONS, CTGOV_OFFICIALS and CTGOV_CONTACTS are sources' names, keys of
     # SOURCES, and no fetch's setting; split is a function, not a setting.
     import ast
     sources = {source.fetch.__module__ for source in local.SOURCES.values()}
     assert sources == {m.__name__ for m in (ctgov, fec, tse, tw, ukec, psc, jrc, nepal, orcid,
                                             patentsview, volby, dof, uit, vnassembly,
                                             parliaments, mycandidates)
-                       } | {"local_govuk"}
+                       } | {"local_govuk", "local_pmc"}
     siblings = {"local_corpora", "local_core", *sources}
     imported = {(path.stem, alias.name)
                 for path in (Path(str(local.__file__)).parent / f"{s}.py"
@@ -3616,6 +3616,8 @@ def test_no_module_imports_a_sibling_constant() -> None:
                         ("local_corpora", "VOLBY"), ("local_corpora", "DOF"),
                         ("local_corpora", "UIT"), ("local_corpora", "VN"),
                         ("local_corpora", "PARLIAMENTS"), ("local_corpora", "MY"),
+                        ("local_corpora", "PMC_AUTHORS"),
+                        ("local_corpora", "PMC_CITATIONS"),
                         ("local_corpora", "CTGOV_OFFICIALS"),
                         ("local_corpora", "CTGOV_CONTACTS")}
 

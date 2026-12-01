@@ -59,8 +59,12 @@ $NAMEPARSER_TOOLS_CACHE (default ~/.cache/nameparser-tools), and
   national parliament, with the member, its script, the dataset and
   whether it is the name or an alias; one distinct spelling of a
   Malaysian election candidate within an election, with the election,
-  the form (ballot or full name) and the ethnicity. The counts are
-  counted from here.
+  the form (ballot or full name) and the ethnicity; one distinct
+  composed name and boxes of a PMC article's contributor, with the
+  first article holding it, its journal and licence; one distinct
+  spelling and boxes of a name tagged in the text of a PMC article's
+  reference, with the order written and the same three. The counts
+  are counted from here.
 - corpus.jsonl -- the distinct names, in the corpus line format
   snapshot.py and compare.py --corpus read: each record's "name", and
   for nepal-candidates its Devanagari name too, and for
@@ -103,8 +107,9 @@ local_nepal.py (nepal-candidates), local_orcid.py
 (orcid-researchers), local_patentsview.py (patentsview-inventors),
 local_volby.py (cz-candidates), local_dof.py (dof-signatures),
 local_uit.py (uit-vinames), local_vnassembly.py (vn-assembly),
-local_parliaments.py (opensanctions-parliaments) and
-local_mycandidates.py (my-candidates).
+local_parliaments.py (opensanctions-parliaments),
+local_mycandidates.py (my-candidates) and local_pmc.py (pmc-authors,
+pmc-citations).
 """
 from __future__ import annotations
 
@@ -156,6 +161,8 @@ from local_orcid import (ORCID, check_orcid, extract_path as orcid_extract,  # n
 from local_parliaments import PARLIAMENTS, check_parliaments, fetch_parliaments  # noqa: E402
 from local_patentsview import (PV, check_pv, extract_path as pv_extract,  # noqa: E402
                                fetch_pv, pv_boxes, renew_pv)
+from local_pmc import (PMC_AUTHORS, PMC_CITATIONS, check_pmc,  # noqa: E402
+                       fetch_authors, fetch_citations)
 from local_psc import PSC, check_psc, fetch_psc, renew_psc  # noqa: E402
 from local_tse import check_tse, fetch_tse  # noqa: E402
 from local_tw import fetch_tw  # noqa: E402
@@ -322,6 +329,16 @@ SOURCES: dict[str, Source] = {
                "elections, from Thevesh Theva's analysis-election-msia "
                "(github.com/Thevesh/analysis-election-msia, GPL-3.0)",
         unit="spellings", fetch=fetch_my, check=check_my, group="ethnicity"),
+    PMC_AUTHORS: Source(
+        credit="PubMed Central (NIH/NLM) Article Datasets, a sample of articles' "
+               "contributors (each article under its own licence; each name "
+               "composed from the tagged parts, so derived data)",
+        unit="names", fetch=fetch_authors, check=check_pmc),
+    PMC_CITATIONS: Source(
+        credit="PubMed Central (NIH/NLM) Article Datasets, a sample of articles' "
+               "cited names as their reference lists write them (each article "
+               "under its own licence)",
+        unit="spellings", fetch=fetch_citations, check=check_pmc),
 }
 
 
