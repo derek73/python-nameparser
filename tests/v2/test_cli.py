@@ -488,10 +488,10 @@ def test_cli_locale_that_is_no_tag_at_all_lists_the_packs(
 
 def test_cli_a_language_with_no_reading_needs_strict(
         capsys: pytest.CaptureFixture[str]) -> None:
-    # hu.toml holds only exclusions (vi.toml held only exclusions until
-    # #1108, and familiar forms too until 2026-11-12)
-    err = _usage_error(capsys, "--locale", "hu")
-    assert "hu.toml holds no reading a parse reads yet" in err
+    # kk.toml holds only exclusions (vi.toml held only exclusions until
+    # #1108, and hu.toml until #1543 filed csep there)
+    err = _usage_error(capsys, "--locale", "kk")
+    assert "kk.toml holds no reading a parse reads yet" in err
     assert "(--strict) accepts it" in err
 
 

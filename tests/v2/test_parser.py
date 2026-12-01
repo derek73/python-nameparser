@@ -3396,7 +3396,7 @@ def test_a_choice_that_changes_nothing_leaves_the_sets_as_they_are() -> None:
     # en's credential; 'Kim Min Ra' stood here, and 'Ra Min Jun' for
     # de's academic title, until #1483 gave ra ko.toml's name readings,
     # which read it as a name with no choice, and 'Kim Min Ae' until
-    # #1543 gave ae en.toml's name readings beside its credential
+    # #1543 gave ae ko.toml's and ja.toml's name readings
     (("ko",), "Kim Min Am", {"suffix": "Am"},
      {"family": "Am", "suffix": ""}),
     # what adding en costs: its credential is back
@@ -3493,12 +3493,12 @@ def test_a_strict_call_choosing_no_language_is_refused_with_a_fix_that_runs(
 
 
 def test_a_file_with_no_reading_is_a_strict_choice_only() -> None:
-    # hu.toml holds only exclusions, which no parse reads (vi.toml held
-    # only exclusions until #1108)
-    with pytest.raises(ValueError, match=r"hu\.toml holds no reading a "
+    # kk.toml holds only exclusions, which no parse reads (vi.toml held
+    # only exclusions until #1108, hu.toml until #1543 filed csep there)
+    with pytest.raises(ValueError, match=r"kk\.toml holds no reading a "
                                          r"parse reads yet.*strict=True"):
-        parser_for(_choosing("hu"))
-    assert "do" not in parser_for(_choosing("hu"), strict=True).lexicon._sets.particles
+        parser_for(_choosing("kk"))
+    assert "do" not in parser_for(_choosing("kk"), strict=True).lexicon._sets.particles
 
 
 def test_md_reads_alike_under_a_strict_choice_that_does_not_read_en() -> None:

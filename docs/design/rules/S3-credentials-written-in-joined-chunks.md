@@ -108,10 +108,11 @@
 
 **Except:**
 
-- **A word joined by a hyphen and written the way a hyphenated name is, its first chunk in Title case and every other in Title case or lower case, is a name word**, whatever its chunks are listed as: that is how a hyphenated given name is written (`Ae-Ra`, `Ae-ra`, the Korean syllables `ae` and `ra` both being listed credentials), and a credential's chunks are written otherwise. A chunk with a capital past its first letter (`PhD`), a chunk in capitals, a word opening in lower case and a slash anywhere in the word, a slash joining no name, leave the word to the joined reading's every-chunk test, and a word holding an interior period is read by its periods first.
+- **A word joined by a hyphen and written the way a hyphenated name is, its first chunk in Title case and every other in Title case or lower case, is a name word**, whatever its chunks are listed as: that is how a hyphenated given name is written (`Ae-Ra`, `Ae-ra`), and a credential's chunks are written otherwise, so the writing decides a pair of credentials no name reading refuses (`Np-Rn`). A chunk with a capital past its first letter (`PhD`), a chunk in capitals, a word opening in lower case and a slash anywhere in the word, a slash joining no name, leave the word to the joined reading's every-chunk test, and a word holding an interior period is read by its periods first.
   ```
   "Kim, Ae-Ra"                →  given="Ae-Ra"
   "Shin Ae-ra"                →  family="Ae-ra"
+  "Kim, Np-Rn"                →  given="Np-Rn"
   "John Smith, Md-Rn"         →  given="Md-Rn"
   ```
 - **Every chunk the vocabulary matches is a single ASCII character**, the roman numerals and the lone digit the vocabulary lists, which are about generations rather than credentials: those chunks do not make the word a suffix.
@@ -171,11 +172,11 @@
   "John Smith (MA/MBA)"       →  nickname="MA/MBA"
   "John Smith (MA, MBA)"      →  suffix="MA, MBA"
   ```
-- A hyphenated name whose every chunk the vocabulary lists as a credential that is no name, written in capitals or opening in lower case, reads as the credential, unreported after a comma: a name in capitals has no Title case for the writing to show. Since `ae` took a name reading beside its credential, as `ra` had, the Korean given names this cost was written for read as the given name (`KIM, AE-RA` → given 'AE-RA'); the cost stands for any pair still listed so.
+- A hyphenated name whose chunks the vocabulary lists as credentials, one of them no name and no title, which settles a member beside it, written in capitals or opening in lower case, reads as the credential, unreported after a comma: a name in capitals has no Title case for the writing to show. Since `ae` took a name reading, as `ra` had, no Korean syllable the vocabulary lists is such a credential, so the romanized given names this cost was written for (`KIM, AE-RA`, `KIM, MA-AE`) read as the given name; the cost stands for any word joined so.
   ```
-  "KIM, NP-RN"                →  suffix="NP-RN"
+  "KIM, MA-RN"                →  suffix="MA-RN"
+  "Kim, NP-RN"                →  suffix="NP-RN"
   "kim, np-rn"                →  suffix="np-rn"
-  "KIM, AE-RA"                →  given="AE-RA"
   ```
 - A credential whose chunks are all typed in Title case reads as the name word its writing shows, since the writing is the cue and it cannot tell the two apart; after a comma the name is reversed around it.
   ```

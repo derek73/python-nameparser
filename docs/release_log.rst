@@ -4,7 +4,7 @@ Release Log
 
     nameparser 3.3 is under development.
 
-    - **Read 27 surnames that were listed only as credentials, such as Aas, Pla, Cap and Od, as the family name.** ``parse("Kåre Aas")`` gives given ``Kåre``, family ``Aas``, where 2.0.0 through 3.2.0 gave suffix ``Aas`` with no family name, and 1.4.0 family ``Aas``; written in capitals after a comma each is still the credential (``John Smith, AAS``), and ``KIM, AE-RA`` gives given ``AE-RA`` again, where 2.7.0 through 3.2.0 gave suffix ``AE-RA``. :issue:`1543`
+    - **Read 27 names that were listed only as credentials, such as Aas, Pla, Cap and Od, as names.** ``parse("Kåre Aas")`` gives given ``Kåre``, family ``Aas``, where 2.0.0 through 3.2.0 gave suffix ``Aas`` with no family name, and 1.4.0 family ``Aas``; written in capitals after a full name and a comma a word still listed as a credential stays the credential (``John Smith, AAS``), while after a one-word family part in a name written wholly in capitals it is now the given name (``SMITH, OD``), and ``KIM, AE-RA`` gives given ``AE-RA`` again, where 2.7.0 through 3.2.0 gave suffix ``AE-RA``. :issue:`1543`
 
 * 3.2.0 - November 22, 2026
 

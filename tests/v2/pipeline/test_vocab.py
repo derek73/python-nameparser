@@ -433,7 +433,7 @@ def test_period_joined_title_asks_every_chunk(text: str,
     ("MS-V", True),         # one chunk is not
     ("Np-Rn", False),       # every chunk Title case: a hyphenated name
     ("Md-Rn", False),
-    ("Np-rn", False),       # the standard romanization's lower-case tail
+    ("Np-rn", False),       # a lower-case tail, as romanization writes it
     ("np-Rn", True),        # a name opens in Title case
     ("Md-phd", False),
     ("PhD-Md", True),       # one chunk is not Title case
