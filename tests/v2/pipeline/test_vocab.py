@@ -1,3 +1,4 @@
+import re
 import unicodedata
 from collections.abc import Callable
 
@@ -10,7 +11,8 @@ from nameparser._lexicon import (
     Lexicon, _VOCAB_FIELDS, _normalize, _title_key,
 )
 from nameparser._pipeline._vocab import (
-    ROMAN, _PERIOD_ABBREV, _TRAILING_TITLE_SHAPE, ends_in_a_generation,
+    ROMAN, _ARABIC_MARKS, _PERIOD_ABBREV, _TRAILING_TITLE_SHAPE,
+    ends_in_a_generation,
     ambiguous_class_candidate, ambiguous_class_member, ambiguous_lean,
     caps_shape_candidate, comma_follows_marker, delimiter_cores, glued_cores,
     glued_stem,
@@ -1645,3 +1647,23 @@ def test_a_saint_particle_glued_to_a_name(text: str, cut: int | None) -> None:
 ])
 def test_is_capitals_word(text: str, expected: bool) -> None:
     assert is_capitals_word(text) is expected
+
+
+def test_the_arabic_marks_scan_covers_every_mark_in_the_range() -> None:
+    """The block scan finds the marks the whole-range scan found (#1552).
+
+    _ARABIC_MARKS used to test every code point from U+0600 to U+10F00,
+    which cost about 8 ms of every import; it now walks only the blocks
+    that carry an ARABIC combining mark, about 0.2 ms. Both must find the
+    same marks, so a Unicode version that puts one in a block the list
+    lacks fails here rather than dropping it from the class.
+    """
+    scanner = re.compile(_ARABIC_MARKS)
+    full_range = range(0x0600, 0x10F00)
+    full = {
+        c for c in full_range
+        if unicodedata.category(chr(c)) == "Mn"
+        and unicodedata.name(chr(c), "").startswith("ARABIC")
+    }
+    covered = {c for c in full_range if scanner.fullmatch(chr(c))}
+    assert covered == full
