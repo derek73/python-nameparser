@@ -9,6 +9,7 @@ from it.
 """
 from __future__ import annotations
 
+import ast
 import re
 from pathlib import Path
 
@@ -129,6 +130,8 @@ _OTHER_QUESTIONS = {
     "_THAI_MARKS": "the marks a Thai name writes after a stop (T8)",
     "_ARABIC_MARKS": "the marks an Arabic-script word writes, which T8 "
                      "counts with a letter in NFD text (#1149)",
+    "_ARABIC_MARK_BLOCKS": "the blocks _ARABIC_MARKS is scanned from, "
+                           "not the letters of the row (#1552)",
     "_AFTER_A_CONSONANT": "the Thai vowel signs written after a "
                           "consonant, which the segmenter reads",
 }
@@ -145,6 +148,41 @@ def _restated_rows(text: str) -> list[str]:
         found += [key for key, row in _ROWS
                   if any(lo <= b and a <= hi for a, b in row.ranges)]
     return found
+
+
+def _other_question_lines(source: str) -> set[int]:
+    """The lines of every statement binding an `_OTHER_QUESTIONS` name.
+
+    `_restated_rows` passes such a binding written on one line; one
+    written over several holds its ranges on lines that do not name it
+    (#1552's `_ARABIC_MARK_BLOCKS`, a tuple of one range a line), so
+    the statement's whole span is passed."""
+    lines: set[int] = set()
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Assign):
+            targets = node.targets
+        elif isinstance(node, ast.AnnAssign):
+            targets = [node.target]
+        else:
+            continue
+        if any(isinstance(t, ast.Name) and t.id in _OTHER_QUESTIONS
+               for t in targets):
+            lines.update(range(node.lineno, (node.end_lineno or 0) + 1))
+    return lines
+
+
+def test_a_named_other_question_is_passed_over_its_whole_statement() -> None:
+    """The span holds the named binding's lines and no other's: a tuple
+    of ranges under another name, written the same way, is still seen."""
+    source = (
+        "_ARABIC_MARK_BLOCKS = (\n"
+        "    (0x0600, 0x0780),\n"
+        ")\n"
+        "_X = (\n"
+        "    (0x0600, 0x0780),\n"
+        ")\n")
+    assert _other_question_lines(source) == {1, 2, 3}
+    assert _restated_rows(source.splitlines()[4]) == ["arabic"]
 
 
 @pytest.mark.parametrize(("planted", "rows"), [
@@ -168,7 +206,8 @@ def test_a_reader_never_restates_a_row() -> None:
     """The questions the table answers are asked through it alone: no
     module but _policy names the constants the table replaced or writes
     a character range overlapping a row, which is how a second copy of
-    a row would start (#1256), save the ranges `_OTHER_QUESTIONS` names.
+    a row would start (#1256), save the statements binding a name in
+    `_OTHER_QUESTIONS`.
     A lone codepoint is not a range: the halfwidth nakaguro U+FF65,
     which opens the katakana row, is a word separator in tokenize and
     render. A copy spelled some other way (a reader rebuilt from
@@ -179,8 +218,11 @@ def test_a_reader_never_restates_a_row() -> None:
     for path in sorted(root.rglob("*.py")):
         if path.name == "_policy.py" or path.parent.name == "config":
             continue
-        for n, line in enumerate(
-                path.read_text(encoding="utf-8").splitlines(), 1):
+        source = path.read_text(encoding="utf-8")
+        passed = _other_question_lines(source)
+        for n, line in enumerate(source.splitlines(), 1):
+            if n in passed:
+                continue
             if stale.search(line) or _restated_rows(line):
                 found.append(f"{path.relative_to(root).as_posix()}:{n}")
     assert not found, found

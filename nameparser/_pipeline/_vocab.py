@@ -968,7 +968,24 @@ def _dotted(text: str) -> bool:
 # is written with, and the short vowels, so a title's chunk and the name
 # after its stop are found in NFD text ('أ.محمد', 'أ.د.أحمد') as in NFC
 # (#1149)
-_ARABIC_MARKS = "[" + "".join(re.escape(chr(c)) for c in range(0x0600, 0x10F00) if unicodedata.category(chr(c)) == "Mn" and unicodedata.name(chr(c), "").startswith("ARABIC")) + "]"  # noqa: E501
+#
+# The scan walks the blocks that hold such a mark, not every code point,
+# which is paid at every import (#1552). A mark Unicode adds outside
+# them is missing from the class until its block is listed here:
+# tests/v2/pipeline/test_vocab.py compares the class with a scan of
+# every code point and fails on one.
+_ARABIC_MARK_BLOCKS = (
+    (0x0600, 0x0700),  # Arabic
+    (0x0870, 0x0900),  # Arabic Extended-B, Extended-A
+    (0x10EC0, 0x10F00),  # Arabic Extended-C
+)
+_ARABIC_MARKS = "[" + "".join(
+    re.escape(chr(c))
+    for start, end in _ARABIC_MARK_BLOCKS
+    for c in range(start, end)
+    if unicodedata.category(chr(c)) == "Mn"
+    and unicodedata.name(chr(c), "").startswith("ARABIC")
+) + "]"
 # a letter as T8 reads one: `_LETTER`, an Arabic mark counted with it
 _GLUED_LETTER = r"[^\W\d_](?:" + _MARKS + "|" + _ARABIC_MARKS + ")*"
 # rules/T8: "glued to the next at its full stop" -- the shapes

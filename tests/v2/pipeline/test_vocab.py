@@ -1,3 +1,5 @@
+import re
+import sys
 import unicodedata
 from collections.abc import Callable
 
@@ -10,7 +12,8 @@ from nameparser._lexicon import (
     Lexicon, _VOCAB_FIELDS, _normalize, _title_key,
 )
 from nameparser._pipeline._vocab import (
-    ROMAN, _PERIOD_ABBREV, _TRAILING_TITLE_SHAPE, ends_in_a_generation,
+    ROMAN, _ARABIC_MARKS, _PERIOD_ABBREV, _TRAILING_TITLE_SHAPE,
+    ends_in_a_generation,
     ambiguous_class_candidate, ambiguous_class_member, ambiguous_lean,
     caps_shape_candidate, comma_follows_marker, delimiter_cores, glued_cores,
     glued_stem,
@@ -1645,3 +1648,23 @@ def test_a_saint_particle_glued_to_a_name(text: str, cut: int | None) -> None:
 ])
 def test_is_capitals_word(text: str, expected: bool) -> None:
     assert is_capitals_word(text) is expected
+
+
+def test_the_arabic_marks_scan_covers_every_mark_in_the_range() -> None:
+    """The class holds every combining mark Unicode names ARABIC (#1552).
+
+    _ARABIC_MARKS is built from a list of blocks, so the class is
+    compared here with a scan of every code point: a Unicode version
+    that puts such a mark in a block the list lacks fails on this
+    interpreter, where the class would otherwise be missing the mark.
+    """
+    scanner = re.compile(_ARABIC_MARKS)
+    every_code_point = range(sys.maxunicode + 1)
+    marks = {
+        c for c in every_code_point
+        if unicodedata.category(chr(c)) == "Mn"
+        and unicodedata.name(chr(c), "").startswith("ARABIC")
+    }
+    covered = {c for c in every_code_point if scanner.fullmatch(chr(c))}
+    assert marks
+    assert covered == marks
