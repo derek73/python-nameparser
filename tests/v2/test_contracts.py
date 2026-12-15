@@ -344,8 +344,7 @@ def test_a_bare_import_loads_a_known_set_of_modules() -> None:
 def test_parsing_loads_neither_matching_nor_the_suggester() -> None:
     """Importing the package and parsing with it leave name matching,
     the group suggester and the suggester's tables unloaded: no parse
-    reads them, and loading them was about a quarter of the import
-    (#1552). The control is the same script after it names one of
+    reads them (#1552). The control is the same script after it names one of
     their classes, which loads the module holding it."""
     unread = {"nameparser._match", "nameparser._suggest",
               "nameparser.config._order_names"}
