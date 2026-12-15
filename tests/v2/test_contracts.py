@@ -273,3 +273,116 @@ def test_imports_and_the_core_stay_quiet(code: str) -> None:
     assert result.returncode == 0, result.stderr
 
 
+#: What a caller who only parses does, written for a fresh interpreter:
+#: the import, a parse on the default and on a pack, the renderings and
+#: an edit. None of it matches two names or reads a group.
+_PARSING_ONLY = """
+import sys
+import nameparser
+from nameparser import Lexicon, Parser, locales, parse, parser_for
+name = parse("Dr. Juan Q. Xavier de la Vega III")
+str(name), name.initials(), name.capitalized(), name.as_dict()
+parser_for(locales.ES).parse("María del Carmen García López")
+parser = Parser(lexicon=Lexicon.default().add("zzdean", kind="title"))
+parser.revise(parser.parse("Zzdean John Smith"), family="Jones")
+print(*sorted(m for m in sys.modules if m.startswith("nameparser")))
+"""
+
+
+def _modules_loaded_by(code: str) -> set[str]:
+    import subprocess
+    import sys
+
+    # a fresh interpreter, since this one has imported everything
+    result = subprocess.run([sys.executable, "-c", code],
+                            capture_output=True, text=True, check=False)
+    assert result.returncode == 0, result.stderr
+    return set(result.stdout.split())
+
+
+#: The modules of the package a bare `import nameparser` loads.
+_LOADED_AT_IMPORT = {
+    "nameparser",
+    "nameparser._lexicon",
+    "nameparser._locale",
+    "nameparser._parser",
+    "nameparser._pipeline",
+    "nameparser._pipeline._assemble",
+    "nameparser._pipeline._assign",
+    "nameparser._pipeline._classify",
+    "nameparser._pipeline._comma",
+    "nameparser._pipeline._extract",
+    "nameparser._pipeline._group",
+    "nameparser._pipeline._pieces",
+    "nameparser._pipeline._post_rules",
+    "nameparser._pipeline._script_segment",
+    "nameparser._pipeline._segment",
+    "nameparser._pipeline._state",
+    "nameparser._pipeline._tokenize",
+    "nameparser._pipeline._vocab",
+    "nameparser._policy",
+    "nameparser._reading_index",
+    "nameparser._types",
+    "nameparser._version",
+}
+
+
+def test_a_bare_import_loads_a_known_set_of_modules() -> None:
+    """Importing the package loads these modules of it and no other, so
+    a module that joins the import is seen here, by name (#1552): add
+    it to the set if every caller must pay for it at import, and import
+    it where it is first used if not. The vocabulary's compiled sets
+    and the renderer are not in the set: the first parse and the first
+    rendering load them."""
+    loaded = _modules_loaded_by(
+        "import sys\n"
+        "import nameparser\n"
+        "print(*(m for m in sys.modules if m.startswith('nameparser')))\n")
+    assert loaded == _LOADED_AT_IMPORT, sorted(loaded ^ _LOADED_AT_IMPORT)
+
+
+def test_parsing_loads_neither_matching_nor_the_suggester() -> None:
+    """Importing the package and parsing with it leave name matching,
+    the group suggester and the suggester's tables unloaded: no parse
+    reads them (#1552). The control is the same script after it names one of
+    their classes, which loads the module holding it."""
+    unread = {"nameparser._match", "nameparser._suggest",
+              "nameparser.config._order_names"}
+    loaded = _modules_loaded_by(_PARSING_ONLY)
+    assert "nameparser._parser" in loaded
+    assert not unread & loaded
+    last = _PARSING_ONLY.splitlines()[-1]
+    for name, module in (("Matching", "nameparser._match"),
+                         ("Suggestion", "nameparser._suggest")):
+        code = _PARSING_ONLY.replace(last, f"nameparser.{name}\n{last}")
+        assert module in _modules_loaded_by(code)
+
+
+def test_dir_lists_a_name_before_its_first_use() -> None:
+    """dir() of the package lists the names it has yet to bind. Asked in
+    a fresh interpreter, where none is bound: in this one an earlier
+    test may have read them all, and dir() would list them unaided."""
+    _modules_loaded_by(
+        "import nameparser\n"
+        "unbound = set(nameparser._ON_FIRST_USE)\n"
+        "assert not unbound & set(vars(nameparser))\n"
+        "assert unbound <= set(dir(nameparser))\n")
+
+
+def test_every_name_loaded_on_first_use_is_its_modules_own() -> None:
+    """A name the package binds on first use is exported and is the
+    object its module holds, and the lookup that binds it still refuses
+    a name nobody exports."""
+    import importlib
+
+    import nameparser
+
+    assert set(nameparser._ON_FIRST_USE) <= set(nameparser.__all__)
+    for name, module in nameparser._ON_FIRST_USE.items():
+        assert getattr(nameparser, name) is getattr(
+            importlib.import_module(module), name)
+    for name in nameparser.__all__:
+        assert getattr(nameparser, name) is not None
+    with pytest.raises(AttributeError, match="no attribute 'Matcher'"):
+        nameparser.Matcher  # type: ignore[attr-defined]  # noqa: B018
+
