@@ -18,7 +18,7 @@ import sys
 import unicodedata
 import warnings
 from collections import Counter
-from collections.abc import Iterable, Mapping, Set
+from collections.abc import Iterable, Iterator, Mapping, Set
 from dataclasses import dataclass, field
 from types import FrameType, MappingProxyType, ModuleType
 from typing import TYPE_CHECKING, Any, NamedTuple, cast
@@ -898,19 +898,59 @@ def _familiar_of(pairs: Mapping[str, Iterable[str]]) -> Familiar:
     return MappingProxyType({w: frozenset(ns) for w, ns in paired.items()})
 
 
+class _PairedNames(Mapping[str, frozenset[str]]):
+    """`_familiar_of(pairs)`, built at the first read of it. No parse
+    reads the index, only the name match and `remove`'s hint, and
+    building it folds every listed name into each of its forms, so a
+    lexicon that only parses never pays for it (#1552). The pairs are copied here, at the lexicon's
+    construction, so the index holds what the compile held then
+    whenever it is built."""
+
+    __slots__ = ("_pairs", "_index")
+
+    def __init__(self, pairs: Mapping[str, Iterable[str]]) -> None:
+        self._pairs: Mapping[str, Iterable[str]] = dict(pairs)
+        self._index: Familiar | None = None
+
+    def _indexed(self) -> Familiar:
+        index = self._index
+        if index is None:
+            # two threads racing here build equal indexes from the same
+            # pairs, and either write stands: the pairs are kept, so
+            # the thread that loses the race still has them to read
+            index = self._index = _familiar_of(self._pairs)
+        return index
+
+    def __getitem__(self, word: str) -> frozenset[str]:
+        return self._indexed()[word]
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self._indexed())
+
+    def __len__(self) -> int:
+        return len(self._indexed())
+
+    def paired(self, word: str) -> frozenset[str]:
+        """The names `word` is paired with, empty for a word in no pair:
+        the match's one read, a lookup with no KeyError to catch."""
+        return self._indexed().get(word, _NO_NAMES)
+
+
+_NO_NAMES: frozenset[str] = frozenset()
+
 #: What a lexicon's readings compile to: the vocabulary sets by
 #: `_LexiconSets` name, the listed-spelling map, the words in it that
 #: are a name of their own as well, the familiar forms and the alternate
 #: spellings.
 _Compiled = tuple[Mapping[str, frozenset[str]], SameAs, SameAsNamed,
-                  Familiar, Familiar]
+                  _PairedNames, _PairedNames]
 
 
 def _compiled_of(compiled: Mapping[str, Any]) -> _Compiled:
     return (MappingProxyType(_vocab_fields(compiled)), _same_as_of(compiled),
             MappingProxyType(dict(compiled["SAME_AS_NAMED"])),
-            _familiar_of(compiled["FAMILIAR"]),
-            _familiar_of(compiled["ALTERNATE_SPELLINGS"]))
+            _PairedNames(compiled["FAMILIAR"]),
+            _PairedNames(compiled["ALTERNATE_SPELLINGS"]))
 
 
 @functools.cache
@@ -929,7 +969,7 @@ _NO_SETS: Mapping[str, frozenset[str]] = MappingProxyType(
 _NOTHING_COMPILED: _Compiled = (_NO_SETS, MappingProxyType(
     {g: MappingProxyType({}) for g in sorted(_SAME_AS_GROUPS)}),
     MappingProxyType({g: frozenset() for g in sorted(_SAME_AS_GROUPS)}),
-    MappingProxyType({}), MappingProxyType({}))
+    _PairedNames({}), _PairedNames({}))
 
 
 # -- readings ------------------------------------------------------------
@@ -1592,7 +1632,8 @@ def _chosen_pool(base: object, chosen: frozenset[str], strict: bool) -> Pool:
 @functools.lru_cache(maxsize=128)
 def _built(base: object, edits: tuple[_Edit, ...], chosen: frozenset[str],
            strict: bool) -> tuple[Pool, Mapping[str, frozenset[str]],
-                                  SameAs, SameAsNamed, Familiar, Familiar]:
+                                  SameAs, SameAsNamed, _PairedNames,
+                                  _PairedNames]:
     """A lexicon's readings by word and the sets they compile to, kept
     per base, log and choice: a compile costs milliseconds, paid once
     per configuration (decisions/vocabulary-model, 2026-11-01 #754).
@@ -2155,15 +2196,16 @@ class Lexicon:
     # a given name -> every name it is paired with as a familiar form,
     # either way (`max` -> {`maxwell`, `maximilian`, ...},
     # `maximilian` -> {`max`}), from every `familiar` reading's
-    # `short_for`, read by the name match alone (`_familiar_forms`);
-    # built like `_same_as`
-    _familiar: Familiar = field(
+    # `short_for`, read by no parse (`_familiar_forms`);
+    # never pickled, like `_same_as`, and built at its first read
+    # (`_PairedNames`)
+    _familiar: _PairedNames = field(
         init=False, repr=False, compare=False, hash=False)
     # a given name -> every name it is paired with as an alternate
     # spelling, either way, from every `spelling` reading's
-    # `spelling_of`, read by the name match alone (`_alternate_spellings`);
+    # `spelling_of`, read by no parse (`_alternate_spellings`);
     # built like `_familiar`
-    _alternate: Familiar = field(
+    _alternate: _PairedNames = field(
         init=False, repr=False, compare=False, hash=False)
     # what assemble keys Reading.languages by: one per base, log and
     # choice (_ReadingFiles)
@@ -2835,8 +2877,9 @@ class Lexicon:
         `maximilian`, ...}, `maximilian` -> {`max`}), empty for a
         word in no pair. Never chained: two longer names paired with
         one shorter one (`maximilian`, `maxim`) do not reach each
-        other. Read by the name match alone, never by a parse."""
-        return self._familiar.get(_normalize(word), frozenset())
+        other. Read by the name match and `remove`'s hint, never by a
+        parse."""
+        return self._familiar.paired(_normalize(word))
 
     def _alternate_spellings(self, word: str) -> frozenset[str]:
         """The given names `word`, normalized, is paired with directly
@@ -2844,8 +2887,8 @@ class Lexicon:
         {`olga`}, `olga` -> {`olha`}), empty for a word in no pair.
         Never chained, as familiar forms are not: `aleksej` and `aleksey`,
         each paired with `aleksei`, do not reach each other. Read by the
-        name match alone, never by a parse."""
-        return self._alternate.get(_normalize(word), frozenset())
+        name match and `remove`'s hint, never by a parse."""
+        return self._alternate.paired(_normalize(word))
 
     def _deltas_from(self, other: Lexicon) -> tuple[
             list[tuple[str, int, int]], list[tuple[str, int, int]]]:

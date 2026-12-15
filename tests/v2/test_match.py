@@ -27,6 +27,7 @@ from nameparser import (
     parse,
     parser_for,
 )
+from nameparser._lexicon import _PairedNames, _familiar_of
 from nameparser._pipeline._vocab import _HYPHEN_CHARS
 from nameparser._match import (
     DEFAULT_ACCEPT,
@@ -2985,6 +2986,44 @@ def test_no_parse_reads_a_familiar_form() -> None:
                      f"John {w.title()}"):
             a, b = bare.parse(text), plain.parse(text)
             assert a.tokens == b.tokens and a.ambiguities == b.ambiguities, text
+
+
+def test_the_pair_indexes_are_built_at_their_first_read() -> None:
+    """A lexicon that only parses and renders builds neither the
+    familiar-form index nor the alternate-spelling one; the first match
+    that compares two different given names builds both, whether or not
+    it accepts such a pair (#1552). A lexicon of its own, since an
+    earlier test has read the default's."""
+    lexicon = Lexicon.default().add("zzqfirstread", kind="given")
+    parser = Parser(lexicon=lexicon)
+    name = parser.parse("bill smith")
+    parser.capitalized(name), name.initials(), str(name)
+    parser.revise(name, family="Jones")
+    assert parser.matching().check("Bill Smith", "Smith, Bill").consistent
+    assert lexicon._familiar._index is None
+    assert lexicon._alternate._index is None
+    assert not parser.matching().check("Bill Smith", "William Smith").consistent
+    assert lexicon._familiar._index is not None
+    assert lexicon._alternate._index is not None
+    assert lexicon._familiar == Lexicon.default()._familiar
+
+
+def test_a_pair_index_holds_the_pairs_it_was_given() -> None:
+    """Built late, the index is still the one of the pairs as they were
+    when it was made, read both ways, and a word in no pair has none."""
+    pairs = {"zzbill": ("zzwilliam",)}
+    paired = _PairedNames(pairs)
+    pairs["zzbob"] = ("zzrobert",)
+    assert dict(paired) == _familiar_of({"zzbill": ("zzwilliam",)})
+    assert paired.paired("zzwilliam") == {"zzbill"}
+    assert paired.paired("zzbob") == frozenset()
+    assert len(paired) == 2 and "zzrobert" not in paired
+    assert not _PairedNames({})
+    # a thread that found the index unbuilt, and builds it after another
+    # thread has: it reads the pairs again, so they are kept
+    built = dict(paired)
+    paired._index = None
+    assert dict(paired) == built
 
 
 def test_a_choice_of_languages_keeps_its_own_familiar_forms() -> None:
