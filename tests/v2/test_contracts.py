@@ -318,16 +318,26 @@ def test_parsing_loads_neither_matching_nor_the_suggester() -> None:
         assert module in _modules_loaded_by(code)
 
 
+def test_dir_lists_a_name_before_its_first_use() -> None:
+    """dir() of the package lists the names it has yet to bind. Asked in
+    a fresh interpreter, where none is bound: in this one an earlier
+    test may have read them all, and dir() would list them unaided."""
+    _modules_loaded_by(
+        "import nameparser\n"
+        "unbound = set(nameparser._ON_FIRST_USE)\n"
+        "assert not unbound & set(vars(nameparser))\n"
+        "assert unbound <= set(dir(nameparser))\n")
+
+
 def test_every_name_loaded_on_first_use_is_its_modules_own() -> None:
-    """A name the package binds on first use is exported, is the object
-    its module holds, is listed by dir() before it is bound, and the
-    lookup that binds it still refuses a name nobody exports."""
+    """A name the package binds on first use is exported and is the
+    object its module holds, and the lookup that binds it still refuses
+    a name nobody exports."""
     import importlib
 
     import nameparser
 
     assert set(nameparser._ON_FIRST_USE) <= set(nameparser.__all__)
-    assert set(nameparser._ON_FIRST_USE) <= set(dir(nameparser))
     for name, module in nameparser._ON_FIRST_USE.items():
         assert getattr(nameparser, name) is getattr(
             importlib.import_module(module), name)
