@@ -131,7 +131,7 @@ _OTHER_QUESTIONS = {
     "_ARABIC_MARKS": "the marks an Arabic-script word writes, which T8 "
                      "counts with a letter in NFD text (#1149)",
     "_ARABIC_MARK_BLOCKS": "the blocks _ARABIC_MARKS is scanned from, "
-                           "wider than the Arabic row (#1552)",
+                           "not the letters of the row (#1552)",
     "_AFTER_A_CONSONANT": "the Thai vowel signs written after a "
                           "consonant, which the segmenter reads",
 }
@@ -182,7 +182,7 @@ def test_a_named_other_question_is_passed_over_its_whole_statement() -> None:
         "    (0x0600, 0x0780),\n"
         ")\n")
     assert _other_question_lines(source) == {1, 2, 3}
-    assert _restated_rows(source.splitlines()[1]) == ["arabic"]
+    assert _restated_rows(source.splitlines()[4]) == ["arabic"]
 
 
 @pytest.mark.parametrize(("planted", "rows"), [
