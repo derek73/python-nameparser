@@ -975,11 +975,8 @@ def _dotted(text: str) -> bool:
 # tests/v2/pipeline/test_vocab.py compares the class with a scan of
 # every code point and fails on one.
 _ARABIC_MARK_BLOCKS = (
-    (0x0600, 0x0780),  # Arabic, Syriac (no such mark), Arabic Supplement
+    (0x0600, 0x0700),  # Arabic
     (0x0870, 0x0900),  # Arabic Extended-B, Extended-A
-    (0xFB50, 0xFE00),  # Arabic Presentation Forms-A
-    (0xFE70, 0xFF00),  # Arabic Presentation Forms-B
-    (0x10E60, 0x10E80),  # Rumi Numeral Symbols
     (0x10EC0, 0x10F00),  # Arabic Extended-C
 )
 _ARABIC_MARKS = "[" + "".join(
