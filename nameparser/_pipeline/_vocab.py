@@ -969,15 +969,13 @@ def _dotted(text: str) -> bool:
 # after its stop are found in NFD text ('أ.محمد', 'أ.د.أحمد') as in NFC
 # (#1149)
 #
-# The scan walks only the blocks that carry such a mark rather than every
-# code point from U+0600 to U+10F00: the wider range costs about 8 ms at
-# import (#1552), these blocks about 0.2 ms, and both find the same
-# marks. A block a future Unicode version adds is the case this list
-# misses, so tests/v2/pipeline/test_vocab.py compares the two scans over
-# the whole range: that shows up as a failure rather than as a silently
-# missing mark.
+# The scan walks the blocks that hold such a mark, not every code point,
+# which is paid at every import (#1552). A mark Unicode adds outside
+# them is missing from the class until its block is listed here:
+# tests/v2/pipeline/test_vocab.py compares the class with a scan of
+# every code point and fails on one.
 _ARABIC_MARK_BLOCKS = (
-    (0x0600, 0x0780),  # Arabic, Arabic Supplement
+    (0x0600, 0x0780),  # Arabic, Syriac (no such mark), Arabic Supplement
     (0x0870, 0x0900),  # Arabic Extended-B, Extended-A
     (0xFB50, 0xFE00),  # Arabic Presentation Forms-A
     (0xFE70, 0xFF00),  # Arabic Presentation Forms-B

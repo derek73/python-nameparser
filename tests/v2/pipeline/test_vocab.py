@@ -1,4 +1,5 @@
 import re
+import sys
 import unicodedata
 from collections.abc import Callable
 
@@ -1650,20 +1651,20 @@ def test_is_capitals_word(text: str, expected: bool) -> None:
 
 
 def test_the_arabic_marks_scan_covers_every_mark_in_the_range() -> None:
-    """The block scan finds the marks the whole-range scan found (#1552).
+    """The class holds every combining mark Unicode names ARABIC (#1552).
 
-    _ARABIC_MARKS used to test every code point from U+0600 to U+10F00,
-    which cost about 8 ms of every import; it now walks only the blocks
-    that carry an ARABIC combining mark, about 0.2 ms. Both must find the
-    same marks, so a Unicode version that puts one in a block the list
-    lacks fails here rather than dropping it from the class.
+    _ARABIC_MARKS is built from a list of blocks, so the class is
+    compared here with a scan of every code point: a Unicode version
+    that puts such a mark in a block the list lacks fails on this
+    interpreter, where the class would otherwise be missing the mark.
     """
     scanner = re.compile(_ARABIC_MARKS)
-    full_range = range(0x0600, 0x10F00)
-    full = {
-        c for c in full_range
+    every_code_point = range(sys.maxunicode + 1)
+    marks = {
+        c for c in every_code_point
         if unicodedata.category(chr(c)) == "Mn"
         and unicodedata.name(chr(c), "").startswith("ARABIC")
     }
-    covered = {c for c in full_range if scanner.fullmatch(chr(c))}
-    assert covered == full
+    covered = {c for c in every_code_point if scanner.fullmatch(chr(c))}
+    assert marks
+    assert covered == marks
