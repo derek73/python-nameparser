@@ -3019,6 +3019,11 @@ def test_a_pair_index_holds_the_pairs_it_was_given() -> None:
     assert paired.paired("zzbob") == frozenset()
     assert len(paired) == 2 and "zzrobert" not in paired
     assert not _PairedNames({})
+    # a thread that found the index unbuilt, and builds it after another
+    # thread has: it reads the pairs again, so they are kept
+    built = dict(paired)
+    paired._index = None
+    assert dict(paired) == built
 
 
 def test_a_choice_of_languages_keeps_its_own_familiar_forms() -> None:

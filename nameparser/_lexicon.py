@@ -909,17 +909,16 @@ class _PairedNames(Mapping[str, frozenset[str]]):
     __slots__ = ("_pairs", "_index")
 
     def __init__(self, pairs: Mapping[str, Iterable[str]]) -> None:
-        self._pairs: Mapping[str, Iterable[str]] | None = dict(pairs)
+        self._pairs: Mapping[str, Iterable[str]] = dict(pairs)
         self._index: Familiar | None = None
 
     def _indexed(self) -> Familiar:
         index = self._index
         if index is None:
             # two threads racing here build equal indexes from the same
-            # pairs, and either write stands
-            assert self._pairs is not None
+            # pairs, and either write stands: the pairs are kept, so
+            # the thread that loses the race still has them to read
             index = self._index = _familiar_of(self._pairs)
-            self._pairs = None
         return index
 
     def __getitem__(self, word: str) -> frozenset[str]:
