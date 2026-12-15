@@ -1,10 +1,10 @@
 Release Log
 ===========
-* 3.3.0 - Unreleased
+* 3.2.2 - December 14, 2026
 
-    nameparser 3.3 is under development.
+    **nameparser 3.2.2** starts faster. Importing the package and parsing a first name took about 40 ms in 3.2.1 and takes about 27 ms (Python 3.11, one machine), and no name reads differently.
 
-    - **Change importing nameparser to load name matching and the group suggester at first use.** ``import nameparser`` took about 33 ms in 3.2.1 and takes about 25 ms now (Python 3.11, one machine, the narrower scan of :issue:`1553` included), a parse loading neither. ``nameparser.Matching``, ``nameparser.Suggestion`` and the other names of the two load their module when first read, and import as before. :issue:`1552`
+    - **Change importing nameparser to load name matching and the group suggester at first use.** ``import nameparser`` took about 33 ms in 3.2.1 and takes about 25 ms now (Python 3.11, one machine), a parse loading neither; part of that is a narrower scan for the Arabic combining marks at import, which builds the same set of marks (:issue:`1553`). ``nameparser.Matching``, ``nameparser.Suggestion`` and the other names of the two load their module when first read, and import as before. :issue:`1552`
     - **Change the first parse to leave the name match's familiar-form index unbuilt.** The first ``parse()`` of a process took about 8 ms in 3.2.1 and takes about 3 ms now (Python 3.14, one machine); the first match that reads the index builds it, in about 6 ms, where the first parse did. No parse or match result moves. :issue:`1552`
 
 * 3.2.1 - December 1, 2026
