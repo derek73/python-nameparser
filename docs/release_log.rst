@@ -4,6 +4,8 @@ Release Log
 
     nameparser 3.3 is under development.
 
+    - **Change the first parse to leave the name match's familiar-form index unbuilt.** The first ``parse()`` of a process took about 8 ms in 3.2.1 and takes about 3 ms now (Python 3.14, one machine); the first match that compares two different given names builds the index, in about 6 ms, where the first parse did. No parse or match result moves. :issue:`1552`
+
 * 3.2.1 - December 1, 2026
 
     **nameparser 3.2.1** fixes surnames that read as a credential. Iso and 28 other words, such as Aas, Pla and Od, were listed only as credentials, and a name ending in one lost its family name.
