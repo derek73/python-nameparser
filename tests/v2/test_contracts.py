@@ -300,6 +300,47 @@ def _modules_loaded_by(code: str) -> set[str]:
     return set(result.stdout.split())
 
 
+#: The modules of the package a bare `import nameparser` loads.
+_LOADED_AT_IMPORT = {
+    "nameparser",
+    "nameparser._lexicon",
+    "nameparser._locale",
+    "nameparser._parser",
+    "nameparser._pipeline",
+    "nameparser._pipeline._assemble",
+    "nameparser._pipeline._assign",
+    "nameparser._pipeline._classify",
+    "nameparser._pipeline._comma",
+    "nameparser._pipeline._extract",
+    "nameparser._pipeline._group",
+    "nameparser._pipeline._pieces",
+    "nameparser._pipeline._post_rules",
+    "nameparser._pipeline._script_segment",
+    "nameparser._pipeline._segment",
+    "nameparser._pipeline._state",
+    "nameparser._pipeline._tokenize",
+    "nameparser._pipeline._vocab",
+    "nameparser._policy",
+    "nameparser._reading_index",
+    "nameparser._types",
+    "nameparser._version",
+}
+
+
+def test_a_bare_import_loads_a_known_set_of_modules() -> None:
+    """Importing the package loads these modules of it and no other, so
+    a module that joins the import is seen here, by name (#1552): add
+    it to the set if every caller must pay for it at import, and import
+    it where it is first used if not. The vocabulary's compiled sets
+    and the renderer are not in the set: the first parse and the first
+    rendering load them."""
+    loaded = _modules_loaded_by(
+        "import sys\n"
+        "import nameparser\n"
+        "print(*(m for m in sys.modules if m.startswith('nameparser')))\n")
+    assert loaded == _LOADED_AT_IMPORT, sorted(loaded ^ _LOADED_AT_IMPORT)
+
+
 def test_parsing_loads_neither_matching_nor_the_suggester() -> None:
     """Importing the package and parsing with it leave name matching,
     the group suggester and the suggester's tables unloaded: no parse
