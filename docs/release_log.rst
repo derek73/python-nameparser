@@ -1,5 +1,9 @@
 Release Log
 ===========
+* 3.3.0 - Unreleased
+
+    nameparser 3.3 is under development.
+
 * 3.2.2 - December 14, 2026
 
     **nameparser 3.2.2** starts faster. Importing the package and parsing a first name took about 40 ms in 3.2.1 and takes about 27 ms (Python 3.11, one machine), and no name reads differently.
