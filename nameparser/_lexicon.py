@@ -899,10 +899,10 @@ def _familiar_of(pairs: Mapping[str, Iterable[str]]) -> Familiar:
 
 
 class _PairedNames(Mapping[str, frozenset[str]]):
-    """`_familiar_of(pairs)`, built at the first read of it. The name
-    match alone reads the index, and building it folds every listed
-    name into each of its forms, so a lexicon that only parses never
-    pays for it (#1552). The pairs are copied here, at the lexicon's
+    """`_familiar_of(pairs)`, built at the first read of it. No parse
+    reads the index, only the name match and `remove`'s hint, and
+    building it folds every listed name into each of its forms, so a
+    lexicon that only parses never pays for it (#1552). The pairs are copied here, at the lexicon's
     construction, so the index holds what the compile held then
     whenever it is built."""
 
@@ -2196,14 +2196,14 @@ class Lexicon:
     # a given name -> every name it is paired with as a familiar form,
     # either way (`max` -> {`maxwell`, `maximilian`, ...},
     # `maximilian` -> {`max`}), from every `familiar` reading's
-    # `short_for`, read by the name match alone (`_familiar_forms`);
+    # `short_for`, read by no parse (`_familiar_forms`);
     # never pickled, like `_same_as`, and built at its first read
     # (`_PairedNames`)
     _familiar: _PairedNames = field(
         init=False, repr=False, compare=False, hash=False)
     # a given name -> every name it is paired with as an alternate
     # spelling, either way, from every `spelling` reading's
-    # `spelling_of`, read by the name match alone (`_alternate_spellings`);
+    # `spelling_of`, read by no parse (`_alternate_spellings`);
     # built like `_familiar`
     _alternate: _PairedNames = field(
         init=False, repr=False, compare=False, hash=False)
@@ -2877,7 +2877,8 @@ class Lexicon:
         `maximilian`, ...}, `maximilian` -> {`max`}), empty for a
         word in no pair. Never chained: two longer names paired with
         one shorter one (`maximilian`, `maxim`) do not reach each
-        other. Read by the name match alone, never by a parse."""
+        other. Read by the name match and `remove`'s hint, never by a
+        parse."""
         return self._familiar.paired(_normalize(word))
 
     def _alternate_spellings(self, word: str) -> frozenset[str]:
@@ -2886,7 +2887,7 @@ class Lexicon:
         {`olga`}, `olga` -> {`olha`}), empty for a word in no pair.
         Never chained, as familiar forms are not: `aleksej` and `aleksey`,
         each paired with `aleksei`, do not reach each other. Read by the
-        name match alone, never by a parse."""
+        name match and `remove`'s hint, never by a parse."""
         return self._alternate.paired(_normalize(word))
 
     def _deltas_from(self, other: Lexicon) -> tuple[
