@@ -4,6 +4,8 @@ Release Log
 
     nameparser 3.3 is under development.
 
+    - **Change importing nameparser to load name matching and the group suggester at first use.** ``import nameparser`` took about 96 ms in 3.2.1 and takes about 75 ms now (Python 3.11, one machine), a parse loading neither. ``nameparser.Matching``, ``nameparser.Suggestion`` and the other names of the two load their module when first read, and import as before. :issue:`1552`
+
 * 3.2.1 - December 1, 2026
 
     **nameparser 3.2.1** fixes surnames that read as a credential. Iso and 28 other words, such as Aas, Pla and Od, were listed only as credentials, and a name ending in one lost its family name.
